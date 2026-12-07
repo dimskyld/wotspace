@@ -52,6 +52,7 @@
     .avatar.lg { width: 64px; height: 64px; font-size: 1.4rem; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .badge-oshi { display: inline-block; background: #fff0f1; color: var(--primary); border: 1px solid #ffccd1; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-top: 4px; }
+    .badge-dev { display: inline-block; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; margin-top: 4px; }
     .badge-mutual { display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
 
     /* Posts */
@@ -165,7 +166,7 @@
         <div class="card">
           <h3 style="margin-bottom:10px;">Cari Profil Wota (Username)</h3>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="searchUsernameInput" placeholder="Ketik username (contoh: admin_jkt48)..." style="margin:0;" oninput="handleSearchInput()" />
+            <input type="text" id="searchUsernameInput" placeholder="Ketik username..." style="margin:0;" oninput="handleSearchInput()" />
             <button class="btn" onclick="handleSearchInput()">Cari</button>
           </div>
           <div id="searchSuggestions" style="margin-top:12px;"></div>
@@ -173,7 +174,7 @@
         <div id="searchedProfileResult"></div>
       </div>
 
-      <!-- TAB EDIT PROFIL (Tanpa Menu Script) -->
+      <!-- TAB EDIT PROFIL -->
       <div id="tab-profile" class="hidden">
         <div class="card" id="profileEditorCard"></div>
       </div>
@@ -181,18 +182,31 @@
   </main>
 
   <script>
-    // Tempelkan URL Web App Google Apps Script Anda di sini agar tersembunyi dari menu UI
+    // Tempelkan URL Web App Google Apps Script Anda di sini
     const DEFAULT_GAS_URL = "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_DISINI";
 
-    const STORAGE_KEY = "wotspace_jkt48_state_v2";
+    // Kunci penyimpanan permanen: tidak berubah saat kode website diupdate
+    const PERSISTENT_STORAGE_KEY = "wotspace_jkt48_persistent_store";
+    const LEGACY_KEYS = ["wotspace_jkt48_state_v1", "wotspace_jkt48_state_v2"];
+
+    const DEV_ADMIN_USER = {
+      user_id: "usr_dev_admin",
+      username: "admin_jkt48",
+      display_name: "Admin Developer",
+      password_hash: "vier0909",
+      bio: "Akun Admin Developer Wotspace JKT48",
+      avatar_url: "",
+      oshi: "Freya Jayawardana",
+      is_developer_admin: true,
+      created_at: new Date().toISOString()
+    };
+
     let state = {
       rulesAccepted: false,
       currentUser: null,
-      users: [
-        { user_id: "usr_demo", username: "admin_jkt48", display_name: "Admin Wotspace", password_hash: "admin123", bio: "Akun resmi komunitas Wotspace JKT48", avatar_url: "", oshi: "Freya Jayawardana" }
-      ],
+      users: [DEV_ADMIN_USER],
       posts: [
-        { post_id: "post_welcome", user_id: "usr_demo", username: "admin_jkt48", display_name: "Admin Wotspace", avatar_url: "", content: "Selamat datang di Wotspace! Mari diskusi positif seputar JKT48, setlist theater, dan oshi favorit kalian di sini.", media_type: "none", media_url: "", likes_json: "[]", created_at: new Date().toISOString() }
+        { post_id: "post_welcome", user_id: "usr_dev_admin", username: "admin_jkt48", display_name: "Admin Developer", avatar_url: "", content: "Selamat datang di Wotspace! Mari diskusi positif seputar JKT48, setlist theater, dan oshi favorit kalian di sini.", media_type: "none", media_url: "", likes_json: "[]", created_at: new Date().toISOString() }
       ],
       comments: [],
       follows: [],
@@ -201,25 +215,68 @@
       activeDmUserId: null
     };
 
-    function loadLocalState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
+    function mergeById(existingArr, incomingArr, idKey) {
+      const map = new Map();
+      (Array.isArray(existingArr) ? existingArr : []).forEach(item => {
+        if (item && item[idKey]) map.set(item[idKey], item);
+      });
+      (Array.isArray(incomingArr) ? incomingArr : []).forEach(item => {
+        if (item && item[idKey]) map.set(item[idKey], { ...map.get(item[idKey]), ...item });
+      });
+      return Array.from(map.values());
+    }
+
+    function migrateAndLoadState() {
+      let raw = localStorage.getItem(PERSISTENT_STORAGE_KEY);
+      if (!raw) {
+        for (const oldKey of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (oldRaw) {
+            raw = oldRaw;
+            localStorage.setItem(PERSISTENT_STORAGE_KEY, oldRaw);
+            break;
+          }
         }
-      } catch (e) { console.error(e); }
+      }
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          state.rulesAccepted = Boolean(parsed.rulesAccepted || state.rulesAccepted);
+          state.currentUser = parsed.currentUser || null;
+          state.users = mergeById([DEV_ADMIN_USER], parsed.users, "user_id").map(u =>
+            u.username === "admin_jkt48"
+              ? { ...u, password_hash: "vier0909", is_developer_admin: true }
+              : u
+          );
+          state.posts = mergeById(state.posts, parsed.posts, "post_id");
+          state.comments = mergeById(state.comments, parsed.comments, "comment_id");
+          state.follows = mergeById(state.follows, parsed.follows, "follow_id");
+          state.messages = mergeById(state.messages, parsed.messages, "msg_id");
+          state.selectedProfileId = parsed.selectedProfileId || null;
+          state.activeDmUserId = parsed.activeDmUserId || null;
+          if (state.currentUser && state.currentUser.username === "admin_jkt48") {
+            state.currentUser.password_hash = "vier0909";
+            state.currentUser.is_developer_admin = true;
+          }
+        } catch (e) {
+          console.error("Gagal memuat penyimpanan persisten:", e);
+        }
+      }
+      saveLocalState();
     }
 
     function saveLocalState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) { console.error(e); }
+        localStorage.setItem(PERSISTENT_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     function resetLocalProgress() {
       if (confirm("Yakin ingin mereset seluruh progres lokal dan keluar dari akun di browser ini?")) {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PERSISTENT_STORAGE_KEY);
+        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
         location.reload();
       }
     }
@@ -246,7 +303,7 @@
     async function syncFromServer() {
       const statusEl = document.getElementById("syncStatus");
       if (!isServerConfigured()) {
-        statusEl.textContent = "Data tersimpan aman di penyimpanan lokal browser.";
+        statusEl.textContent = "Progres tersimpan permanen di browser (tahan update kode).";
         renderAll();
         return;
       }
@@ -255,11 +312,18 @@
         const res = await fetch(DEFAULT_GAS_URL + "?action=getAll");
         const data = await res.json();
         if (data.status === "ok") {
-          if (data.users && data.users.length) state.users = data.users;
-          if (data.posts) state.posts = data.posts;
-          if (data.comments) state.comments = data.comments;
-          if (data.follows) state.follows = data.follows;
-          if (data.messages) state.messages = data.messages;
+          if (data.users && data.users.length) {
+            state.users = mergeById(state.users, data.users, "user_id").map(u =>
+              u.username === "admin_jkt48"
+                ? { ...u, password_hash: "vier0909", is_developer_admin: true }
+                : u
+            );
+          }
+          if (data.posts) state.posts = mergeById(state.posts, data.posts, "post_id");
+          if (data.comments) state.comments = mergeById(state.comments, data.comments, "comment_id");
+          if (data.follows) state.follows = mergeById(state.follows, data.follows, "follow_id");
+          if (data.messages) state.messages = mergeById(state.messages, data.messages, "msg_id");
+
           if (state.currentUser) {
             const refreshed = state.users.find(u => u.user_id === state.currentUser.user_id);
             if (refreshed) state.currentUser = refreshed;
@@ -268,7 +332,7 @@
           statusEl.textContent = "Online · Diperbarui " + new Date().toLocaleTimeString('id-ID');
         }
       } catch (err) {
-        statusEl.textContent = "Mode offline · Menggunakan data lokal tersimpan.";
+        statusEl.textContent = "Mode offline · Data lokal tetap aman.";
       }
       renderAll();
     }
@@ -284,7 +348,6 @@
       renderAll();
     }
 
-    // Cek relasi saling follow (Mutual Follow)
     function isFollowingUser(followerId, followingId) {
       return state.follows.some(f => f.follower_id === followerId && f.following_id === followingId);
     }
@@ -294,7 +357,6 @@
       return isFollowingUser(userA, userB) && isFollowingUser(userB, userA);
     }
 
-    // Auth & Sidebar
     function renderAuthCard() {
       const box = document.getElementById("authCard");
       if (!state.currentUser) {
@@ -308,12 +370,12 @@
             <button class="btn" style="flex:1;" onclick="loginUser()">Masuk</button>
             <button class="btn btn-outline" style="flex:1;" onclick="registerUser()">Daftar</button>
           </div>
-          <p style="font-size:0.76rem; color:var(--muted); margin-top:8px;">Demo: <b>admin_jkt48</b> / <b>admin123</b></p>
         `;
       } else {
         const u = state.currentUser;
         const followers = state.follows.filter(f => f.following_id === u.user_id).length;
         const following = state.follows.filter(f => f.follower_id === u.user_id).length;
+        const isDev = u.username === "admin_jkt48" || u.is_developer_admin;
         box.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <div class="avatar">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
@@ -322,6 +384,7 @@
               <div style="font-size:0.8rem; color:var(--muted);">@${escapeHtml(u.username)}</div>
             </div>
           </div>
+          ${isDev ? `<span class="badge-dev">🛠️ Admin Developer</span>` : ''}
           <span class="badge-oshi">❤️ Oshi: ${escapeHtml(u.oshi || 'JKT48')}</span>
           <p style="font-size:0.85rem; margin:10px 0; color:#444;">${escapeHtml(u.bio || '')}</p>
           <div style="display:flex; gap:12px; font-size:0.82rem; margin-bottom:12px;">
@@ -360,6 +423,7 @@
         bio: "Fans JKT48 di Wotspace",
         avatar_url: "",
         oshi,
+        is_developer_admin: false,
         created_at: new Date().toISOString()
       };
       state.users.push(newUser);
@@ -388,7 +452,6 @@
       });
     }
 
-    // Postingan + Foto/Video
     async function createPost() {
       if (!state.currentUser) return alert("Silakan masuk atau daftar akun terlebih dahulu!");
       const content = document.getElementById("postText").value.trim();
@@ -544,9 +607,9 @@
       list.innerHTML = sorted.map(p => renderPostCard(p)).join("");
     }
 
-    // Cari Profil Berdasarkan Username + Postingan Akun + DM Mutual Follow
     function viewUserProfile(userId) {
       state.selectedProfileId = userId;
+      saveLocalState();
       switchTab("search");
     }
 
@@ -562,7 +625,7 @@
       }
 
       sugBox.innerHTML = matches.length ? matches.map(u => `
-        <div onclick="state.selectedProfileId='${u.user_id}'; renderSearchProfile();" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); cursor:pointer; border-radius:8px; ${state.selectedProfileId === u.user_id ? 'background:#fff0f1;' : ''}">
+        <div onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); cursor:pointer; border-radius:8px; ${state.selectedProfileId === u.user_id ? 'background:#fff0f1;' : ''}">
           <div style="display:flex; align-items:center; gap:10px;">
             <div class="avatar" style="width:34px; height:34px; font-size:0.85rem;">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
             <div>
@@ -591,6 +654,7 @@
       const iFollowTarget = state.currentUser && isFollowingUser(state.currentUser.user_id, target.user_id);
       const targetFollowsMe = state.currentUser && isFollowingUser(target.user_id, state.currentUser.user_id);
       const mutual = state.currentUser && isMutualFollow(state.currentUser.user_id, target.user_id);
+      const isDev = target.username === "admin_jkt48" || target.is_developer_admin;
 
       const userPosts = state.posts
         .filter(p => p.user_id === target.user_id)
@@ -630,6 +694,7 @@
                 ${mutual ? `<span class="badge-mutual">🤝 Saling Follow</span>` : ''}
               </div>
               <div style="font-size:0.85rem; color:var(--muted);">@${escapeHtml(target.username)}</div>
+              ${isDev ? `<span class="badge-dev">🛠️ Admin Developer</span>` : ''}
               <span class="badge-oshi">❤️ Oshi: ${escapeHtml(target.oshi || 'JKT48')}</span>
             </div>
           </div>
@@ -663,13 +728,13 @@
       }
     }
 
-    // Modal DM (Tervalidasi Saling Follow)
     function openDmModal(targetUserId) {
       if (!state.currentUser) return alert("Silakan masuk akun terlebih dahulu!");
       if (!isMutualFollow(state.currentUser.user_id, targetUserId)) {
         return alert("DM hanya dapat diakses apabila kalian sudah saling follow!");
       }
       state.activeDmUserId = targetUserId;
+      saveLocalState();
       document.getElementById("dmModal").classList.remove("hidden");
       renderDmModal();
     }
@@ -677,6 +742,7 @@
     function closeDmModal() {
       document.getElementById("dmModal").classList.add("hidden");
       state.activeDmUserId = null;
+      saveLocalState();
     }
 
     function renderDmModal() {
@@ -727,7 +793,6 @@
       }
     }
 
-    // Edit Profil (Tanpa Menu Script)
     function renderProfileEditor() {
       const card = document.getElementById("profileEditorCard");
       if (!state.currentUser) {
@@ -817,7 +882,7 @@
     }
 
     // Inisialisasi
-    loadLocalState();
+    migrateAndLoadState();
     if (state.rulesAccepted) {
       document.getElementById("rulesModal").classList.add("hidden");
     }
