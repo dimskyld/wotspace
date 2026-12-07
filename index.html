@@ -17,8 +17,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    
-    /* Header */
+
     header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding: 12px 16px; }
     .nav-wrap { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: var(--primary); letter-spacing: -0.5px; cursor: pointer; }
@@ -27,7 +26,6 @@
     .nav-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 20px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.2s; font-size: 0.9rem; }
     .nav-btn.active, .nav-btn:hover { background: #ffe8ea; color: var(--primary); }
 
-    /* Layout */
     main { max-width: 960px; width: 100%; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; flex: 1; }
     @media (max-width: 768px) {
       main { grid-template-columns: 1fr; }
@@ -47,15 +45,21 @@
     input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; margin-bottom: 10px; background: #fafafa; }
     input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
 
-    /* Avatar & User */
     .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #ffd6da; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; }
     .avatar.lg { width: 64px; height: 64px; font-size: 1.4rem; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .badge-oshi { display: inline-block; background: #fff0f1; color: var(--primary); border: 1px solid #ffccd1; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-top: 4px; }
     .badge-dev { display: inline-block; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; margin-top: 4px; }
     .badge-mutual { display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .badge-fan { display: inline-block; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
 
-    /* Posts */
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill-btn { background: #f0f2f5; border: none; padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    .user-row { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid var(--border); gap: 10px; border-radius: 8px; }
+    .user-row:hover { background: #fafafa; }
+
     .post-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .post-user { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .post-user:hover .uname-link { text-decoration: underline; color: var(--primary); }
@@ -67,19 +71,16 @@
     .action-chip { background: none; border: none; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; }
     .action-chip:hover, .action-chip.liked { color: var(--primary); background: #fff0f1; }
 
-    /* Comments */
     .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .comment-item { background: #f7f8fa; padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; }
     .comment-form { display: flex; gap: 6px; margin-top: 8px; }
     .comment-form input { margin-bottom: 0; }
 
-    /* Chat Modal */
     .chat-messages { height: 320px; overflow-y: auto; padding: 12px; background: #f9fafb; border-radius: 10px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); }
     .bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; word-break: break-word; }
     .bubble.me { align-self: flex-end; background: var(--primary); color: #fff; }
     .bubble.them { align-self: flex-start; background: #e4e6eb; color: var(--text); }
 
-    /* Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
     .modal { background: #fff; max-width: 480px; width: 100%; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
     .modal h2 { color: var(--primary); margin-bottom: 10px; font-size: 1.25rem; }
@@ -92,7 +93,6 @@
 </head>
 <body>
 
-  <!-- Peringatan Awal Open Source & Aturan Komunitas JKT48 -->
   <div id="rulesModal" class="modal-backdrop">
     <div class="modal">
       <h2>⚠️ Peringatan & Aturan Wotspace</h2>
@@ -107,7 +107,6 @@
     </div>
   </div>
 
-  <!-- Modal DM (Hanya terbuka jika saling follow) -->
   <div id="dmModal" class="modal-backdrop hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -127,14 +126,13 @@
       <div class="brand" onclick="switchTab('feed')">Wotspace <span>JKT48</span></div>
       <div class="nav-tabs" id="mainNav">
         <button class="nav-btn active" onclick="switchTab('feed')">Beranda</button>
-        <button class="nav-btn" onclick="switchTab('search')">🔍 Cari Profil</button>
+        <button class="nav-btn" onclick="switchTab('search')">🔍 Cari & Follow</button>
         <button class="nav-btn" onclick="switchTab('profile')">Edit Profil</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="card" id="authCard"></div>
       <div class="card">
@@ -145,9 +143,7 @@
       </div>
     </aside>
 
-    <!-- Konten Utama -->
     <section>
-      <!-- TAB FEED -->
       <div id="tab-feed">
         <div class="card" id="composerCard">
           <h4 style="margin-bottom:10px;">Bagikan Cerita JKT48 Kamu</h4>
@@ -161,20 +157,26 @@
         <div id="feedList"></div>
       </div>
 
-      <!-- TAB CARI PROFIL BERDASARKAN USERNAME -->
       <div id="tab-search" class="hidden">
         <div class="card">
-          <h3 style="margin-bottom:10px;">Cari Profil Wota (Username)</h3>
+          <h3 style="margin-bottom:10px;">Cari Profil & Jaringan Follow</h3>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="searchUsernameInput" placeholder="Ketik username..." style="margin:0;" oninput="handleSearchInput()" />
+            <input type="text" id="searchUsernameInput" placeholder="Cari berdasarkan username..." style="margin:0;" oninput="handleSearchInput()" />
             <button class="btn" onclick="handleSearchInput()">Cari</button>
           </div>
-          <div id="searchSuggestions" style="margin-top:12px;"></div>
+
+          <div class="filter-pills" id="followFilterPills">
+            <button class="pill-btn active" data-filter="all" onclick="setFollowFilter('all')">Semua</button>
+            <button class="pill-btn" data-filter="mutual" onclick="setFollowFilter('mutual')">🤝 Saling Follow</button>
+            <button class="pill-btn" data-filter="followers" onclick="setFollowFilter('followers')">Mengikuti Kamu</button>
+            <button class="pill-btn" data-filter="following" onclick="setFollowFilter('following')">Sedang Kamu Ikuti</button>
+          </div>
+
+          <div id="searchSuggestions"></div>
         </div>
         <div id="searchedProfileResult"></div>
       </div>
 
-      <!-- TAB EDIT PROFIL -->
       <div id="tab-profile" class="hidden">
         <div class="card" id="profileEditorCard"></div>
       </div>
@@ -182,10 +184,7 @@
   </main>
 
   <script>
-    // Tempelkan URL Web App Google Apps Script Anda di sini
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbystqpgR1PF_i1LlCyutXtw-3_AdVydZNtmygIUUasDn8y8zHqDeLqonmoh01cVrmDj/exec";
-
-    // Kunci penyimpanan permanen: tidak berubah saat kode website diupdate
     const PERSISTENT_STORAGE_KEY = "wotspace_jkt48_persistent_store";
     const LEGACY_KEYS = ["wotspace_jkt48_state_v1", "wotspace_jkt48_state_v2"];
 
@@ -212,7 +211,8 @@
       follows: [],
       messages: [],
       selectedProfileId: null,
-      activeDmUserId: null
+      activeDmUserId: null,
+      followFilter: "all"
     };
 
     function mergeById(existingArr, incomingArr, idKey) {
@@ -250,16 +250,17 @@
           );
           state.posts = mergeById(state.posts, parsed.posts, "post_id");
           state.comments = mergeById(state.comments, parsed.comments, "comment_id");
-          state.follows = mergeById(state.follows, parsed.follows, "follow_id");
+          state.follows = mergeById([], parsed.follows, "follow_id");
           state.messages = mergeById(state.messages, parsed.messages, "msg_id");
           state.selectedProfileId = parsed.selectedProfileId || null;
           state.activeDmUserId = parsed.activeDmUserId || null;
+          state.followFilter = parsed.followFilter || "all";
           if (state.currentUser && state.currentUser.username === "admin_jkt48") {
             state.currentUser.password_hash = "vier0909";
             state.currentUser.is_developer_admin = true;
           }
         } catch (e) {
-          console.error("Gagal memuat penyimpanan persisten:", e);
+          console.error(e);
         }
       }
       saveLocalState();
@@ -321,7 +322,9 @@
           }
           if (data.posts) state.posts = mergeById(state.posts, data.posts, "post_id");
           if (data.comments) state.comments = mergeById(state.comments, data.comments, "comment_id");
-          if (data.follows) state.follows = mergeById(state.follows, data.follows, "follow_id");
+          if (Array.isArray(data.follows)) {
+            state.follows = data.follows.filter(f => f && f.follower_id && f.following_id);
+          }
           if (data.messages) state.messages = mergeById(state.messages, data.messages, "msg_id");
 
           if (state.currentUser) {
@@ -349,12 +352,21 @@
     }
 
     function isFollowingUser(followerId, followingId) {
-      return state.follows.some(f => f.follower_id === followerId && f.following_id === followingId);
+      return state.follows.some(f => String(f.follower_id) === String(followerId) && String(f.following_id) === String(followingId));
     }
 
     function isMutualFollow(userA, userB) {
       if (!userA || !userB || userA === userB) return false;
       return isFollowingUser(userA, userB) && isFollowingUser(userB, userA);
+    }
+
+    function setFollowFilter(filterKey) {
+      state.followFilter = filterKey;
+      saveLocalState();
+      document.querySelectorAll("#followFilterPills .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === filterKey);
+      });
+      handleSearchInput();
     }
 
     function renderAuthCard() {
@@ -375,6 +387,7 @@
         const u = state.currentUser;
         const followers = state.follows.filter(f => f.following_id === u.user_id).length;
         const following = state.follows.filter(f => f.follower_id === u.user_id).length;
+        const mutualCount = state.users.filter(other => other.user_id !== u.user_id && isMutualFollow(u.user_id, other.user_id)).length;
         const isDev = u.username === "admin_jkt48" || u.is_developer_admin;
         box.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
@@ -387,9 +400,10 @@
           ${isDev ? `<span class="badge-dev">🛠️ Admin Developer</span>` : ''}
           <span class="badge-oshi">❤️ Oshi: ${escapeHtml(u.oshi || 'JKT48')}</span>
           <p style="font-size:0.85rem; margin:10px 0; color:#444;">${escapeHtml(u.bio || '')}</p>
-          <div style="display:flex; gap:12px; font-size:0.82rem; margin-bottom:12px;">
+          <div style="display:flex; gap:10px; font-size:0.8rem; margin-bottom:12px; flex-wrap:wrap;">
             <span><b>${followers}</b> Pengikut</span>
-            <span><b>${following}</b> Mengikuti</span>
+            <span><b>${following}</b> Diikuti</span>
+            <span><b>${mutualCount}</b> Mutual</span>
           </div>
           <button class="btn btn-outline btn-sm" style="width:100%;" onclick="logoutUser()">Keluar Akun</button>
         `;
@@ -616,26 +630,58 @@
     function handleSearchInput() {
       const q = document.getElementById("searchUsernameInput").value.trim().toLowerCase();
       const sugBox = document.getElementById("searchSuggestions");
-      const matches = q
+      const myId = state.currentUser ? state.currentUser.user_id : null;
+
+      let matches = q
         ? state.users.filter(u => u.username.toLowerCase().includes(q) || u.display_name.toLowerCase().includes(q))
         : state.users;
+
+      if (myId && state.followFilter !== "all") {
+        matches = matches.filter(u => {
+          if (u.user_id === myId) return false;
+          const iFollow = isFollowingUser(myId, u.user_id);
+          const theyFollow = isFollowingUser(u.user_id, myId);
+          if (state.followFilter === "mutual") return iFollow && theyFollow;
+          if (state.followFilter === "followers") return theyFollow;
+          if (state.followFilter === "following") return iFollow;
+          return true;
+        });
+      }
 
       if (q && matches.length === 1) {
         state.selectedProfileId = matches[0].user_id;
       }
 
-      sugBox.innerHTML = matches.length ? matches.map(u => `
-        <div onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); cursor:pointer; border-radius:8px; ${state.selectedProfileId === u.user_id ? 'background:#fff0f1;' : ''}">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div class="avatar" style="width:34px; height:34px; font-size:0.85rem;">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
-            <div>
-              <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(u.display_name)}</div>
-              <div style="font-size:0.78rem; color:var(--muted);">@${escapeHtml(u.username)} · Oshi: ${escapeHtml(u.oshi || 'JKT48')}</div>
+      sugBox.innerHTML = matches.length ? matches.map(u => {
+        const isMe = myId === u.user_id;
+        const iFollow = myId && isFollowingUser(myId, u.user_id);
+        const theyFollow = myId && isFollowingUser(u.user_id, myId);
+        const mutual = myId && isMutualFollow(myId, u.user_id);
+
+        let statusTag = "";
+        if (mutual) statusTag = `<span class="badge-mutual">🤝 Mutual</span>`;
+        else if (theyFollow && !iFollow) statusTag = `<span class="badge-fan">Mengikuti Kamu</span>`;
+
+        return `
+          <div class="user-row" style="${state.selectedProfileId === u.user_id ? 'background:#fff0f1;' : ''}">
+            <div onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();" style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
+              <div class="avatar" style="width:36px; height:36px; font-size:0.85rem;">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(u.display_name)} ${statusTag}</div>
+                <div style="font-size:0.78rem; color:var(--muted);">@${escapeHtml(u.username)} · Oshi: ${escapeHtml(u.oshi || 'JKT48')}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!isMe && myId ? `
+                <button class="btn btn-sm ${iFollow ? 'btn-outline' : ''}" onclick="toggleFollow('${u.user_id}')">
+                  ${iFollow ? 'Mengikuti' : (theyFollow ? 'Follow Back' : '+ Ikuti')}
+                </button>
+              ` : ''}
+              <button class="btn btn-outline btn-sm" onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();">Profil</button>
             </div>
           </div>
-          <span style="font-size:0.78rem; color:var(--primary); font-weight:600;">Lihat Profil →</span>
-        </div>
-      `).join("") : `<p style="font-size:0.85rem; color:var(--muted);">Username tidak ditemukan.</p>`;
+        `;
+      }).join("") : `<p style="font-size:0.85rem; color:var(--muted);">Tidak ada akun yang cocok dengan filter/pencarian.</p>`;
 
       renderSearchProfile();
     }
@@ -666,10 +712,11 @@
       if (!state.currentUser) {
         dmNotice = `<div class="lock-note">🔒 Masuk akun terlebih dahulu untuk mengikuti dan mengirim DM.</div>`;
       } else if (!isMe) {
+        const followLabel = iFollowTarget ? '✓ Mengikuti' : (targetFollowsMe ? '↩️ Follow Back' : '+ Ikuti');
         actionButtons = `
           <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
             <button class="btn btn-sm ${iFollowTarget ? 'btn-outline' : ''}" onclick="toggleFollow('${target.user_id}')">
-              ${iFollowTarget ? '✓ Mengikuti' : '+ Ikuti'}
+              ${followLabel}
             </button>
             ${mutual ? `<button class="btn btn-sm btn-mutual" onclick="openDmModal('${target.user_id}')">💬 Kirim DM (Saling Follow)</button>` : ''}
           </div>
@@ -678,7 +725,7 @@
           const statusDetail = iFollowTarget && !targetFollowsMe
             ? `Anda sudah mengikuti @${escapeHtml(target.username)}, menunggu follow balik untuk membuka DM.`
             : (!iFollowTarget && targetFollowsMe
-              ? `@${escapeHtml(target.username)} sudah mengikuti Anda! Klik <b>+ Ikuti</b> untuk saling follow dan membuka DM.`
+              ? `@${escapeHtml(target.username)} sudah mengikuti Anda! Klik <b>Follow Back</b> untuk saling follow dan membuka DM.`
               : `DM hanya terbuka jika Anda dan @${escapeHtml(target.username)} saling follow.`);
           dmNotice = `<div class="lock-note">🔒 ${statusDetail}</div>`;
         }
@@ -714,17 +761,23 @@
 
     async function toggleFollow(targetId) {
       if (!state.currentUser) return alert("Masuk akun untuk mengikuti user!");
-      const idx = state.follows.findIndex(f => f.follower_id === state.currentUser.user_id && f.following_id === targetId);
+      const myId = state.currentUser.user_id;
+      const idx = state.follows.findIndex(f => String(f.follower_id) === String(myId) && String(f.following_id) === String(targetId));
       if (idx > -1) {
         state.follows.splice(idx, 1);
       } else {
-        state.follows.push({ follow_id: "flw_" + Date.now(), follower_id: state.currentUser.user_id, following_id: targetId, created_at: new Date().toISOString() });
+        state.follows.push({
+          follow_id: "flw_" + Date.now(),
+          follower_id: myId,
+          following_id: targetId,
+          created_at: new Date().toISOString()
+        });
       }
       saveLocalState();
       renderAll();
 
       if (isServerConfigured()) {
-        await apiCall({ action: "toggleFollow", follower_id: state.currentUser.user_id, following_id: targetId });
+        await apiCall({ action: "toggleFollow", follower_id: myId, following_id: targetId });
       }
     }
 
@@ -873,6 +926,9 @@
       renderAuthCard();
       renderFeed();
       if (!document.getElementById("tab-search").classList.contains("hidden")) {
+        document.querySelectorAll("#followFilterPills .pill-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-filter") === state.followFilter);
+        });
         handleSearchInput();
       }
       renderProfileEditor();
@@ -881,7 +937,6 @@
       }
     }
 
-    // Inisialisasi
     migrateAndLoadState();
     if (state.rulesAccepted) {
       document.getElementById("rulesModal").classList.add("hidden");
