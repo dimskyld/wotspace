@@ -10,21 +10,39 @@
       --primary-dark: #b8000e;
       --bg: #f4f5f7;
       --card: #ffffff;
+      --soft-bg: #fafafa;
+      --subtle-btn: #f0f2f5;
+      --bubble-them: #e4e6eb;
       --text: #1c1e21;
       --muted: #65676b;
       --border: #e4e6eb;
       --radius: 14px;
     }
+
+    body.dark-mode {
+      --primary: #ff2a3c;
+      --primary-dark: #d91426;
+      --bg: #111317;
+      --card: #1b1f26;
+      --soft-bg: #232832;
+      --subtle-btn: #2a303c;
+      --bubble-them: #2b313d;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --border: #2e3542;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
 
     header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding: 12px 16px; }
-    .nav-wrap { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .nav-wrap { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: var(--primary); letter-spacing: -0.5px; cursor: pointer; }
     .brand span { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 20px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.2s; font-size: 0.9rem; }
-    .nav-btn.active, .nav-btn:hover { background: #ffe8ea; color: var(--primary); }
+    .nav-btn.active, .nav-btn:hover { background: rgba(230, 0, 18, 0.12); color: var(--primary); }
 
     main { max-width: 960px; width: 100%; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; flex: 1; }
     @media (max-width: 768px) {
@@ -32,63 +50,65 @@
       .sidebar { order: 2; }
     }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:hover { background: var(--primary-dark); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f0f2f5; }
+    .btn-outline:hover:not(:disabled) { background: var(--subtle-btn); }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
     .btn-mutual { background: #10b981; color: #fff; }
     .btn-mutual:hover { background: #059669; }
 
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; margin-bottom: 10px; background: #fafafa; }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; margin-bottom: 10px; background: var(--soft-bg); color: var(--text); }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); background: var(--card); }
 
-    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #ffd6da; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: rgba(230, 0, 18, 0.14); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; }
     .avatar.lg { width: 64px; height: 64px; font-size: 1.4rem; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .badge-oshi { display: inline-block; background: #fff0f1; color: var(--primary); border: 1px solid #ffccd1; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-top: 4px; }
-    .badge-dev { display: inline-block; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; margin-top: 4px; }
-    .badge-mutual { display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
-    .badge-fan { display: inline-block; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .badge-oshi { display: inline-block; background: rgba(230, 0, 18, 0.12); color: var(--primary); border: 1px solid rgba(230, 0, 18, 0.28); font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-top: 4px; }
+    .badge-dev { display: inline-block; background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.35); font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; margin-top: 4px; }
+    body:not(.dark-mode) .badge-dev { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .badge-mutual { display: inline-block; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .badge-fan { display: inline-block; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
 
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .pill-btn { background: #f0f2f5; border: none; padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .pill-btn { background: var(--subtle-btn); border: none; padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: var(--muted); cursor: pointer; }
     .pill-btn.active { background: var(--primary); color: #fff; }
 
     .user-row { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid var(--border); gap: 10px; border-radius: 8px; }
-    .user-row:hover { background: #fafafa; }
+    .user-row:hover { background: var(--soft-bg); }
 
     .post-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .post-user { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .post-user:hover .uname-link { text-decoration: underline; color: var(--primary); }
     .post-content { font-size: 0.96rem; line-height: 1.5; white-space: pre-wrap; margin-bottom: 12px; word-break: break-word; }
     .post-media { width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; }
-    .post-media img { width: 100%; max-height: 460px; object-fit: contain; display: block; background: #f8f8f8; }
+    .post-media img { width: 100%; max-height: 460px; object-fit: contain; display: block; }
     .post-media iframe, .post-media video { width: 100%; height: 320px; border: none; display: block; }
     .post-actions { display: flex; gap: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
     .action-chip { background: none; border: none; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; }
-    .action-chip:hover, .action-chip.liked { color: var(--primary); background: #fff0f1; }
+    .action-chip:hover, .action-chip.liked { color: var(--primary); background: rgba(230, 0, 18, 0.1); }
 
     .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .comment-item { background: #f7f8fa; padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; }
+    .comment-item { background: var(--soft-bg); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; }
     .comment-form { display: flex; gap: 6px; margin-top: 8px; }
     .comment-form input { margin-bottom: 0; }
 
-    .chat-messages { height: 320px; overflow-y: auto; padding: 12px; background: #f9fafb; border-radius: 10px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); }
+    .chat-messages { height: 320px; overflow-y: auto; padding: 12px; background: var(--soft-bg); border-radius: 10px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); }
     .bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; word-break: break-word; }
     .bubble.me { align-self: flex-end; background: var(--primary); color: #fff; }
-    .bubble.them { align-self: flex-start; background: #e4e6eb; color: var(--text); }
+    .bubble.them { align-self: flex-start; background: var(--bubble-them); color: var(--text); }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal { background: #fff; max-width: 480px; width: 100%; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal { background: var(--card); color: var(--text); max-width: 480px; width: 100%; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid var(--border); }
     .modal h2 { color: var(--primary); margin-bottom: 10px; font-size: 1.25rem; }
-    .modal p { font-size: 0.92rem; line-height: 1.55; color: #333; margin-bottom: 12px; }
-    .warning-box { background: #fff4f5; border-left: 4px solid var(--primary); padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.88rem; }
+    .modal p { font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; }
+    .warning-box { background: rgba(230, 0, 18, 0.1); border-left: 4px solid var(--primary); padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.88rem; }
     .hidden { display: none !important; }
-    .status-bar { font-size: 0.78rem; color: var(--muted); text-align: right; margin-bottom: 8px; }
-    .lock-note { font-size: 0.8rem; color: var(--muted); background: #f7f8fa; padding: 8px 12px; border-radius: 8px; border: 1px dashed var(--border); margin-top: 10px; }
+    .feed-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .status-bar { font-size: 0.78rem; color: var(--muted); }
+    .lock-note { font-size: 0.8rem; color: var(--muted); background: var(--soft-bg); padding: 8px 12px; border-radius: 8px; border: 1px dashed var(--border); margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -124,10 +144,13 @@
   <header>
     <div class="nav-wrap">
       <div class="brand" onclick="switchTab('feed')">Wotspace <span>JKT48</span></div>
-      <div class="nav-tabs" id="mainNav">
-        <button class="nav-btn active" onclick="switchTab('feed')">Beranda</button>
-        <button class="nav-btn" onclick="switchTab('search')">🔍 Cari & Follow</button>
-        <button class="nav-btn" onclick="switchTab('profile')">Edit Profil</button>
+      <div class="header-actions">
+        <div class="nav-tabs" id="mainNav">
+          <button class="nav-btn active" onclick="switchTab('feed')">Beranda</button>
+          <button class="nav-btn" onclick="switchTab('search')">🔍 Cari & Follow</button>
+          <button class="nav-btn" onclick="switchTab('profile')">Edit Profil</button>
+        </div>
+        <button class="btn btn-outline btn-sm" id="themeToggleBtn" onclick="toggleDarkMode()">🌙 Mode Gelap</button>
       </div>
     </div>
   </header>
@@ -136,10 +159,10 @@
     <aside class="sidebar">
       <div class="card" id="authCard"></div>
       <div class="card">
-        <h4 style="margin-bottom:8px; font-size:0.95rem;">Status Data</h4>
-        <p id="syncStatus" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Menyiapkan data...</p>
-        <button class="btn btn-outline btn-sm" style="width:100%; margin-bottom:6px;" onclick="syncFromServer()">🔄 Segarkan Linimasa</button>
-        <button class="btn btn-outline btn-sm" style="width:100%; color:#b8000e; border-color:#ffccd1;" onclick="resetLocalProgress()">🗑️ Reset Progres Lokal</button>
+        <h4 style="margin-bottom:8px; font-size:0.95rem;">Status Data & Auto-Refresh</h4>
+        <p id="syncStatus" style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">Menyiapkan data...</p>
+        <p style="font-size:0.76rem; color:var(--muted); margin-bottom:10px;">Auto-refresh linimasa aktif setiap 1 menit.</p>
+        <button class="btn btn-outline btn-sm" style="width:100%; color:#ff2a3c; border-color:rgba(230,0,18,0.35);" onclick="resetLocalProgress()">🗑️ Reset Progres Lokal</button>
       </div>
     </aside>
 
@@ -153,7 +176,12 @@
             <button class="btn" id="btnPublish" onclick="createPost()">Posting</button>
           </div>
         </div>
-        <div class="status-bar" id="feedInfo">Memuat linimasa JKT48...</div>
+
+        <div class="feed-toolbar">
+          <div class="status-bar" id="feedInfo">Memuat linimasa JKT48...</div>
+          <button class="btn btn-outline btn-sm" id="btnFiveMinRefresh" onclick="handleFiveMinRefresh()">⏱️ Refresh Linimasa (5m)</button>
+        </div>
+
         <div id="feedList"></div>
       </div>
 
@@ -188,6 +216,9 @@
     const PERSISTENT_STORAGE_KEY = "wotspace_jkt48_persistent_store";
     const LEGACY_KEYS = ["wotspace_jkt48_state_v1", "wotspace_jkt48_state_v2"];
 
+    const ONE_MINUTE_MS = 60 * 1000;
+    const FIVE_MINUTES_MS = 5 * 60 * 1000;
+
     const DEV_ADMIN_USER = {
       user_id: "usr_dev_admin",
       username: "admin_jkt48",
@@ -202,6 +233,8 @@
 
     let state = {
       rulesAccepted: false,
+      darkMode: false,
+      lastFiveMinRefreshAt: 0,
       currentUser: null,
       users: [DEV_ADMIN_USER],
       posts: [
@@ -215,13 +248,20 @@
       followFilter: "all"
     };
 
+    function normId(v) {
+      return String(v || "").trim();
+    }
+
     function mergeById(existingArr, incomingArr, idKey) {
       const map = new Map();
       (Array.isArray(existingArr) ? existingArr : []).forEach(item => {
-        if (item && item[idKey]) map.set(item[idKey], item);
+        if (item && item[idKey]) map.set(normId(item[idKey]), item);
       });
       (Array.isArray(incomingArr) ? incomingArr : []).forEach(item => {
-        if (item && item[idKey]) map.set(item[idKey], { ...map.get(item[idKey]), ...item });
+        if (item && item[idKey]) {
+          const k = normId(item[idKey]);
+          map.set(k, { ...(map.get(k) || {}), ...item });
+        }
       });
       return Array.from(map.values());
     }
@@ -242,9 +282,11 @@
         try {
           const parsed = JSON.parse(raw);
           state.rulesAccepted = Boolean(parsed.rulesAccepted || state.rulesAccepted);
+          state.darkMode = Boolean(parsed.darkMode);
+          state.lastFiveMinRefreshAt = Number(parsed.lastFiveMinRefreshAt || 0);
           state.currentUser = parsed.currentUser || null;
           state.users = mergeById([DEV_ADMIN_USER], parsed.users, "user_id").map(u =>
-            u.username === "admin_jkt48"
+            normId(u.username) === "admin_jkt48"
               ? { ...u, password_hash: "vier0909", is_developer_admin: true }
               : u
           );
@@ -255,7 +297,7 @@
           state.selectedProfileId = parsed.selectedProfileId || null;
           state.activeDmUserId = parsed.activeDmUserId || null;
           state.followFilter = parsed.followFilter || "all";
-          if (state.currentUser && state.currentUser.username === "admin_jkt48") {
+          if (state.currentUser && normId(state.currentUser.username) === "admin_jkt48") {
             state.currentUser.password_hash = "vier0909";
             state.currentUser.is_developer_admin = true;
           }
@@ -272,6 +314,20 @@
       } catch (e) {
         console.error(e);
       }
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark-mode", Boolean(state.darkMode));
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = state.darkMode ? "☀️ Mode Terang" : "🌙 Mode Gelap";
+      }
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveLocalState();
+      applyTheme();
     }
 
     function resetLocalProgress() {
@@ -296,9 +352,16 @@
       if (!isServerConfigured()) return null;
       const res = await fetch(DEFAULT_GAS_URL, {
         method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      return await res.json();
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return { status: "ok" };
+      }
     }
 
     async function syncFromServer() {
@@ -310,34 +373,75 @@
       }
       statusEl.textContent = "Menyinkronkan data komunitas...";
       try {
-        const res = await fetch(DEFAULT_GAS_URL + "?action=getAll");
+        const res = await fetch(DEFAULT_GAS_URL + "?action=getAll&_t=" + Date.now(), { redirect: "follow" });
         const data = await res.json();
-        if (data.status === "ok") {
+        if (data && data.status === "ok") {
           if (data.users && data.users.length) {
             state.users = mergeById(state.users, data.users, "user_id").map(u =>
-              u.username === "admin_jkt48"
+              normId(u.username) === "admin_jkt48"
                 ? { ...u, password_hash: "vier0909", is_developer_admin: true }
                 : u
             );
           }
-          if (data.posts) state.posts = mergeById(state.posts, data.posts, "post_id");
-          if (data.comments) state.comments = mergeById(state.comments, data.comments, "comment_id");
+          if (data.posts) state.posts = mergeById([], data.posts, "post_id");
+          if (data.comments) state.comments = mergeById([], data.comments, "comment_id");
           if (Array.isArray(data.follows)) {
-            state.follows = data.follows.filter(f => f && f.follower_id && f.following_id);
+            state.follows = data.follows
+              .filter(f => f && normId(f.follower_id) && normId(f.following_id))
+              .map(f => ({
+                ...f,
+                follow_id: normId(f.follow_id) || ("flw_" + normId(f.follower_id) + "_" + normId(f.following_id)),
+                follower_id: normId(f.follower_id),
+                following_id: normId(f.following_id)
+              }));
           }
-          if (data.messages) state.messages = mergeById(state.messages, data.messages, "msg_id");
+          if (Array.isArray(data.messages)) {
+            state.messages = mergeById([], data.messages, "msg_id").map(m => ({
+              ...m,
+              msg_id: normId(m.msg_id),
+              sender_id: normId(m.sender_id),
+              receiver_id: normId(m.receiver_id)
+            }));
+          }
 
           if (state.currentUser) {
-            const refreshed = state.users.find(u => u.user_id === state.currentUser.user_id);
+            const refreshed = state.users.find(u => normId(u.user_id) === normId(state.currentUser.user_id));
             if (refreshed) state.currentUser = refreshed;
           }
           saveLocalState();
-          statusEl.textContent = "Online · Diperbarui " + new Date().toLocaleTimeString('id-ID');
+          statusEl.textContent = "Online · Terakhir sync " + new Date().toLocaleTimeString('id-ID');
         }
       } catch (err) {
         statusEl.textContent = "Mode offline · Data lokal tetap aman.";
       }
       renderAll();
+    }
+
+    function updateFiveMinRefreshButton() {
+      const btn = document.getElementById("btnFiveMinRefresh");
+      if (!btn) return;
+      const elapsed = Date.now() - Number(state.lastFiveMinRefreshAt || 0);
+      if (state.lastFiveMinRefreshAt > 0 && elapsed < FIVE_MINUTES_MS) {
+        const remainingSec = Math.ceil((FIVE_MINUTES_MS - elapsed) / 1000);
+        const mins = Math.floor(remainingSec / 60);
+        const secs = remainingSec % 60;
+        btn.disabled = true;
+        btn.textContent = `⏱️ Refresh (${mins}:${String(secs).padStart(2, "0")})`;
+      } else {
+        btn.disabled = false;
+        btn.textContent = "⏱️ Refresh Linimasa (5m)";
+      }
+    }
+
+    async function handleFiveMinRefresh() {
+      const elapsed = Date.now() - Number(state.lastFiveMinRefreshAt || 0);
+      if (state.lastFiveMinRefreshAt > 0 && elapsed < FIVE_MINUTES_MS) {
+        return;
+      }
+      state.lastFiveMinRefreshAt = Date.now();
+      saveLocalState();
+      updateFiveMinRefreshButton();
+      await syncFromServer();
     }
 
     function switchTab(tab) {
@@ -352,12 +456,17 @@
     }
 
     function isFollowingUser(followerId, followingId) {
-      return state.follows.some(f => String(f.follower_id) === String(followerId) && String(f.following_id) === String(followingId));
+      const fId = normId(followerId);
+      const tId = normId(followingId);
+      if (!fId || !tId) return false;
+      return state.follows.some(f => normId(f.follower_id) === fId && normId(f.following_id) === tId);
     }
 
     function isMutualFollow(userA, userB) {
-      if (!userA || !userB || userA === userB) return false;
-      return isFollowingUser(userA, userB) && isFollowingUser(userB, userA);
+      const a = normId(userA);
+      const b = normId(userB);
+      if (!a || !b || a === b) return false;
+      return isFollowingUser(a, b) && isFollowingUser(b, a);
     }
 
     function setFollowFilter(filterKey) {
@@ -385,10 +494,11 @@
         `;
       } else {
         const u = state.currentUser;
-        const followers = state.follows.filter(f => f.following_id === u.user_id).length;
-        const following = state.follows.filter(f => f.follower_id === u.user_id).length;
-        const mutualCount = state.users.filter(other => other.user_id !== u.user_id && isMutualFollow(u.user_id, other.user_id)).length;
-        const isDev = u.username === "admin_jkt48" || u.is_developer_admin;
+        const myId = normId(u.user_id);
+        const followers = state.follows.filter(f => normId(f.following_id) === myId).length;
+        const following = state.follows.filter(f => normId(f.follower_id) === myId).length;
+        const mutualCount = state.users.filter(other => normId(other.user_id) !== myId && isMutualFollow(myId, other.user_id)).length;
+        const isDev = normId(u.username) === "admin_jkt48" || u.is_developer_admin;
         box.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
             <div class="avatar">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
@@ -399,7 +509,7 @@
           </div>
           ${isDev ? `<span class="badge-dev">🛠️ Admin Developer</span>` : ''}
           <span class="badge-oshi">❤️ Oshi: ${escapeHtml(u.oshi || 'JKT48')}</span>
-          <p style="font-size:0.85rem; margin:10px 0; color:#444;">${escapeHtml(u.bio || '')}</p>
+          <p style="font-size:0.85rem; margin:10px 0;">${escapeHtml(u.bio || '')}</p>
           <div style="display:flex; gap:10px; font-size:0.8rem; margin-bottom:12px; flex-wrap:wrap;">
             <span><b>${followers}</b> Pengikut</span>
             <span><b>${following}</b> Diikuti</span>
@@ -411,9 +521,9 @@
     }
 
     function loginUser() {
-      const uname = document.getElementById("authUser").value.trim();
+      const uname = document.getElementById("authUser").value.trim().toLowerCase();
       const pass = document.getElementById("authPass").value.trim();
-      const found = state.users.find(u => u.username.toLowerCase() === uname.toLowerCase() && String(u.password_hash) === pass);
+      const found = state.users.find(u => normId(u.username).toLowerCase() === uname && String(u.password_hash) === pass);
       if (!found) return alert("Username atau password salah!");
       state.currentUser = found;
       saveLocalState();
@@ -426,7 +536,7 @@
       const oshi = document.getElementById("authOshi").value.trim() || "JKT48";
       const password = document.getElementById("authPass").value.trim();
       if (!username || !password) return alert("Username dan password wajib diisi!");
-      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+      if (state.users.some(u => normId(u.username).toLowerCase() === username.toLowerCase())) {
         return alert("Username sudah digunakan!");
       }
       const newUser = {
@@ -499,7 +609,7 @@
 
       const newPost = {
         post_id: "post_" + Date.now(),
-        user_id: state.currentUser.user_id,
+        user_id: normId(state.currentUser.user_id),
         username: state.currentUser.username,
         display_name: state.currentUser.display_name,
         avatar_url: state.currentUser.avatar_url || "",
@@ -526,19 +636,20 @@
 
     async function toggleLike(postId) {
       if (!state.currentUser) return alert("Masuk akun untuk menyukai postingan!");
-      const post = state.posts.find(p => p.post_id === postId);
+      const post = state.posts.find(p => normId(p.post_id) === normId(postId));
       if (!post) return;
       let likes = [];
       try { likes = JSON.parse(post.likes_json || "[]"); } catch (e) {}
-      const idx = likes.indexOf(state.currentUser.user_id);
+      const myId = normId(state.currentUser.user_id);
+      const idx = likes.map(normId).indexOf(myId);
       if (idx > -1) likes.splice(idx, 1);
-      else likes.push(state.currentUser.user_id);
+      else likes.push(myId);
       post.likes_json = JSON.stringify(likes);
       saveLocalState();
       renderAll();
 
       if (isServerConfigured()) {
-        await apiCall({ action: "toggleLike", post_id: postId, user_id: state.currentUser.user_id });
+        await apiCall({ action: "toggleLike", post_id: postId, user_id: myId });
       }
     }
 
@@ -549,8 +660,8 @@
       if (!text) return;
       const cmt = {
         comment_id: "cmt_" + Date.now(),
-        post_id: postId,
-        user_id: state.currentUser.user_id,
+        post_id: normId(postId),
+        user_id: normId(state.currentUser.user_id),
         username: state.currentUser.username,
         display_name: state.currentUser.display_name,
         text,
@@ -569,8 +680,8 @@
     function renderPostCard(p) {
       let likes = [];
       try { likes = JSON.parse(p.likes_json || "[]"); } catch (e) {}
-      const isLiked = state.currentUser && likes.includes(state.currentUser.user_id);
-      const postComments = state.comments.filter(c => c.post_id === p.post_id);
+      const isLiked = state.currentUser && likes.map(normId).includes(normId(state.currentUser.user_id));
+      const postComments = state.comments.filter(c => normId(c.post_id) === normId(p.post_id));
 
       let mediaHtml = "";
       if (p.media_type === "image" && p.media_url) {
@@ -584,7 +695,7 @@
       return `
         <div class="card">
           <div class="post-header">
-            <div class="post-user" onclick="viewUserProfile('${p.user_id}')">
+            <div class="post-user" onclick="viewUserProfile('${escapeHtml(p.user_id)}')">
               <div class="avatar">${p.avatar_url ? `<img src="${p.avatar_url}" />` : (p.display_name || "W")[0].toUpperCase()}</div>
               <div>
                 <div class="uname-link" style="font-weight:700; font-size:0.95rem;">${escapeHtml(p.display_name)}</div>
@@ -595,7 +706,7 @@
           <div class="post-content">${escapeHtml(p.content)}</div>
           ${mediaHtml}
           <div class="post-actions">
-            <button class="action-chip ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.post_id}')">❤️ ${likes.length} Suka</button>
+            <button class="action-chip ${isLiked ? 'liked' : ''}" onclick="toggleLike('${escapeHtml(p.post_id)}')">❤️ ${likes.length} Suka</button>
             <span class="action-chip">💬 ${postComments.length} Balasan</span>
           </div>
           <div class="comments-box">
@@ -606,8 +717,8 @@
               </div>
             `).join("")}
             <div class="comment-form">
-              <input type="text" id="cmt-input-${p.post_id}" placeholder="Tulis balasan positif..." onkeypress="if(event.key==='Enter') addComment('${p.post_id}')" />
-              <button class="btn btn-sm" onclick="addComment('${p.post_id}')">Balas</button>
+              <input type="text" id="cmt-input-${escapeHtml(p.post_id)}" placeholder="Tulis balasan positif..." onkeypress="if(event.key==='Enter') addComment('${escapeHtml(p.post_id)}')" />
+              <button class="btn btn-sm" onclick="addComment('${escapeHtml(p.post_id)}')">Balas</button>
             </div>
           </div>
         </div>
@@ -619,10 +730,11 @@
       document.getElementById("feedInfo").textContent = `Menampilkan ${state.posts.length} postingan komunitas JKT48`;
       const sorted = [...state.posts].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
       list.innerHTML = sorted.map(p => renderPostCard(p)).join("");
+      updateFiveMinRefreshButton();
     }
 
     function viewUserProfile(userId) {
-      state.selectedProfileId = userId;
+      state.selectedProfileId = normId(userId);
       saveLocalState();
       switchTab("search");
     }
@@ -630,17 +742,18 @@
     function handleSearchInput() {
       const q = document.getElementById("searchUsernameInput").value.trim().toLowerCase();
       const sugBox = document.getElementById("searchSuggestions");
-      const myId = state.currentUser ? state.currentUser.user_id : null;
+      const myId = state.currentUser ? normId(state.currentUser.user_id) : null;
 
       let matches = q
-        ? state.users.filter(u => u.username.toLowerCase().includes(q) || u.display_name.toLowerCase().includes(q))
+        ? state.users.filter(u => normId(u.username).toLowerCase().includes(q) || normId(u.display_name).toLowerCase().includes(q))
         : state.users;
 
       if (myId && state.followFilter !== "all") {
         matches = matches.filter(u => {
-          if (u.user_id === myId) return false;
-          const iFollow = isFollowingUser(myId, u.user_id);
-          const theyFollow = isFollowingUser(u.user_id, myId);
+          const uId = normId(u.user_id);
+          if (uId === myId) return false;
+          const iFollow = isFollowingUser(myId, uId);
+          const theyFollow = isFollowingUser(uId, myId);
           if (state.followFilter === "mutual") return iFollow && theyFollow;
           if (state.followFilter === "followers") return theyFollow;
           if (state.followFilter === "following") return iFollow;
@@ -649,35 +762,37 @@
       }
 
       if (q && matches.length === 1) {
-        state.selectedProfileId = matches[0].user_id;
+        state.selectedProfileId = normId(matches[0].user_id);
       }
 
       sugBox.innerHTML = matches.length ? matches.map(u => {
-        const isMe = myId === u.user_id;
-        const iFollow = myId && isFollowingUser(myId, u.user_id);
-        const theyFollow = myId && isFollowingUser(u.user_id, myId);
-        const mutual = myId && isMutualFollow(myId, u.user_id);
+        const uId = normId(u.user_id);
+        const isMe = myId === uId;
+        const iFollow = myId && isFollowingUser(myId, uId);
+        const theyFollow = myId && isFollowingUser(uId, myId);
+        const mutual = myId && isMutualFollow(myId, uId);
 
         let statusTag = "";
         if (mutual) statusTag = `<span class="badge-mutual">🤝 Mutual</span>`;
         else if (theyFollow && !iFollow) statusTag = `<span class="badge-fan">Mengikuti Kamu</span>`;
 
         return `
-          <div class="user-row" style="${state.selectedProfileId === u.user_id ? 'background:#fff0f1;' : ''}">
-            <div onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();" style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
+          <div class="user-row" style="${normId(state.selectedProfileId) === uId ? 'background:rgba(230,0,18,0.08);' : ''}">
+            <div onclick="state.selectedProfileId='${escapeHtml(uId)}'; saveLocalState(); renderSearchProfile();" style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
               <div class="avatar" style="width:36px; height:36px; font-size:0.85rem;">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
               <div>
                 <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(u.display_name)} ${statusTag}</div>
                 <div style="font-size:0.78rem; color:var(--muted);">@${escapeHtml(u.username)} · Oshi: ${escapeHtml(u.oshi || 'JKT48')}</div>
               </div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               ${!isMe && myId ? `
-                <button class="btn btn-sm ${iFollow ? 'btn-outline' : ''}" onclick="toggleFollow('${u.user_id}')">
+                <button class="btn btn-sm ${iFollow ? 'btn-outline' : ''}" onclick="toggleFollow('${escapeHtml(uId)}')">
                   ${iFollow ? 'Mengikuti' : (theyFollow ? 'Follow Back' : '+ Ikuti')}
                 </button>
               ` : ''}
-              <button class="btn btn-outline btn-sm" onclick="state.selectedProfileId='${u.user_id}'; saveLocalState(); renderSearchProfile();">Profil</button>
+              ${mutual ? `<button class="btn btn-sm btn-mutual" onclick="openDmModal('${escapeHtml(uId)}')">💬 DM</button>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="state.selectedProfileId='${escapeHtml(uId)}'; saveLocalState(); renderSearchProfile();">Profil</button>
             </div>
           </div>
         `;
@@ -688,37 +803,39 @@
 
     function renderSearchProfile() {
       const container = document.getElementById("searchedProfileResult");
-      const target = state.users.find(u => u.user_id === state.selectedProfileId);
+      const target = state.users.find(u => normId(u.user_id) === normId(state.selectedProfileId));
       if (!target) {
         container.innerHTML = "";
         return;
       }
 
-      const followersCount = state.follows.filter(f => f.following_id === target.user_id).length;
-      const followingCount = state.follows.filter(f => f.follower_id === target.user_id).length;
-      const isMe = state.currentUser && state.currentUser.user_id === target.user_id;
-      const iFollowTarget = state.currentUser && isFollowingUser(state.currentUser.user_id, target.user_id);
-      const targetFollowsMe = state.currentUser && isFollowingUser(target.user_id, state.currentUser.user_id);
-      const mutual = state.currentUser && isMutualFollow(state.currentUser.user_id, target.user_id);
-      const isDev = target.username === "admin_jkt48" || target.is_developer_admin;
+      const targetId = normId(target.user_id);
+      const myId = state.currentUser ? normId(state.currentUser.user_id) : null;
+      const followersCount = state.follows.filter(f => normId(f.following_id) === targetId).length;
+      const followingCount = state.follows.filter(f => normId(f.follower_id) === targetId).length;
+      const isMe = myId && myId === targetId;
+      const iFollowTarget = myId && isFollowingUser(myId, targetId);
+      const targetFollowsMe = myId && isFollowingUser(targetId, myId);
+      const mutual = myId && isMutualFollow(myId, targetId);
+      const isDev = normId(target.username) === "admin_jkt48" || target.is_developer_admin;
 
       const userPosts = state.posts
-        .filter(p => p.user_id === target.user_id)
+        .filter(p => normId(p.user_id) === targetId)
         .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
       let actionButtons = "";
       let dmNotice = "";
 
-      if (!state.currentUser) {
+      if (!myId) {
         dmNotice = `<div class="lock-note">🔒 Masuk akun terlebih dahulu untuk mengikuti dan mengirim DM.</div>`;
       } else if (!isMe) {
         const followLabel = iFollowTarget ? '✓ Mengikuti' : (targetFollowsMe ? '↩️ Follow Back' : '+ Ikuti');
         actionButtons = `
           <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-            <button class="btn btn-sm ${iFollowTarget ? 'btn-outline' : ''}" onclick="toggleFollow('${target.user_id}')">
+            <button class="btn btn-sm ${iFollowTarget ? 'btn-outline' : ''}" onclick="toggleFollow('${escapeHtml(targetId)}')">
               ${followLabel}
             </button>
-            ${mutual ? `<button class="btn btn-sm btn-mutual" onclick="openDmModal('${target.user_id}')">💬 Kirim DM (Saling Follow)</button>` : ''}
+            ${mutual ? `<button class="btn btn-sm btn-mutual" onclick="openDmModal('${escapeHtml(targetId)}')">💬 Kirim DM (Saling Follow)</button>` : ''}
           </div>
         `;
         if (!mutual) {
@@ -745,7 +862,7 @@
               <span class="badge-oshi">❤️ Oshi: ${escapeHtml(target.oshi || 'JKT48')}</span>
             </div>
           </div>
-          <p style="font-size:0.9rem; margin:12px 0; color:#333;">${escapeHtml(target.bio || 'Belum ada bio.')}</p>
+          <p style="font-size:0.9rem; margin:12px 0;">${escapeHtml(target.bio || 'Belum ada bio.')}</p>
           <div style="display:flex; gap:16px; font-size:0.85rem;">
             <span><b>${followersCount}</b> Pengikut</span>
             <span><b>${followingCount}</b> Mengikuti</span>
@@ -761,15 +878,21 @@
 
     async function toggleFollow(targetId) {
       if (!state.currentUser) return alert("Masuk akun untuk mengikuti user!");
-      const myId = state.currentUser.user_id;
-      const idx = state.follows.findIndex(f => String(f.follower_id) === String(myId) && String(f.following_id) === String(targetId));
-      if (idx > -1) {
-        state.follows.splice(idx, 1);
+      const myId = normId(state.currentUser.user_id);
+      const tId = normId(targetId);
+      if (!myId || !tId || myId === tId) return;
+
+      const existing = state.follows.filter(f => normId(f.follower_id) === myId && normId(f.following_id) === tId);
+      if (existing.length > 0) {
+        state.follows = state.follows.filter(f => !(normId(f.follower_id) === myId && normId(f.following_id) === tId));
+        if (state.activeDmUserId && normId(state.activeDmUserId) === tId) {
+          closeDmModal();
+        }
       } else {
         state.follows.push({
           follow_id: "flw_" + Date.now(),
           follower_id: myId,
-          following_id: targetId,
+          following_id: tId,
           created_at: new Date().toISOString()
         });
       }
@@ -777,16 +900,17 @@
       renderAll();
 
       if (isServerConfigured()) {
-        await apiCall({ action: "toggleFollow", follower_id: myId, following_id: targetId });
+        await apiCall({ action: "toggleFollow", follower_id: myId, following_id: tId });
       }
     }
 
     function openDmModal(targetUserId) {
       if (!state.currentUser) return alert("Silakan masuk akun terlebih dahulu!");
-      if (!isMutualFollow(state.currentUser.user_id, targetUserId)) {
+      const tId = normId(targetUserId);
+      if (!isMutualFollow(state.currentUser.user_id, tId)) {
         return alert("DM hanya dapat diakses apabila kalian sudah saling follow!");
       }
-      state.activeDmUserId = targetUserId;
+      state.activeDmUserId = tId;
       saveLocalState();
       document.getElementById("dmModal").classList.remove("hidden");
       renderDmModal();
@@ -800,18 +924,24 @@
 
     function renderDmModal() {
       if (!state.currentUser || !state.activeDmUserId) return;
-      const target = state.users.find(u => u.user_id === state.activeDmUserId);
+      const myId = normId(state.currentUser.user_id);
+      const tId = normId(state.activeDmUserId);
+      if (!isMutualFollow(myId, tId)) {
+        closeDmModal();
+        return;
+      }
+      const target = state.users.find(u => normId(u.user_id) === tId);
       if (!target) return;
       document.getElementById("dmModalTitle").textContent = `💬 DM dengan ${target.display_name} (@${target.username})`;
 
       const convo = state.messages.filter(m =>
-        (m.sender_id === state.currentUser.user_id && m.receiver_id === target.user_id) ||
-        (m.sender_id === target.user_id && m.receiver_id === state.currentUser.user_id)
+        (normId(m.sender_id) === myId && normId(m.receiver_id) === tId) ||
+        (normId(m.sender_id) === tId && normId(m.receiver_id) === myId)
       ).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
 
       const msgBoxEl = document.getElementById("dmMessages");
       msgBoxEl.innerHTML = convo.length ? convo.map(m => `
-        <div class="bubble ${m.sender_id === state.currentUser.user_id ? 'me' : 'them'}">
+        <div class="bubble ${normId(m.sender_id) === myId ? 'me' : 'them'}">
           ${escapeHtml(m.text)}
         </div>
       `).join("") : "<p style='font-size:0.85rem; color:var(--muted); text-align:center; margin-top:40px;'>Kalian sudah saling follow! Mulai obrolan JKT48 sekarang.</p>";
@@ -820,7 +950,9 @@
 
     async function sendDM() {
       if (!state.currentUser || !state.activeDmUserId) return;
-      if (!isMutualFollow(state.currentUser.user_id, state.activeDmUserId)) {
+      const myId = normId(state.currentUser.user_id);
+      const tId = normId(state.activeDmUserId);
+      if (!isMutualFollow(myId, tId)) {
         closeDmModal();
         return alert("Kalian tidak lagi saling follow. DM ditutup.");
       }
@@ -830,8 +962,8 @@
 
       const msg = {
         msg_id: "msg_" + Date.now(),
-        sender_id: state.currentUser.user_id,
-        receiver_id: state.activeDmUserId,
+        sender_id: myId,
+        receiver_id: tId,
         sender_name: state.currentUser.display_name,
         text,
         created_at: new Date().toISOString()
@@ -895,7 +1027,7 @@
       state.currentUser.bio = bio;
       state.currentUser.avatar_url = avatar_url;
 
-      const idx = state.users.findIndex(u => u.user_id === state.currentUser.user_id);
+      const idx = state.users.findIndex(u => normId(u.user_id) === normId(state.currentUser.user_id));
       if (idx > -1) state.users[idx] = { ...state.currentUser };
 
       saveLocalState();
@@ -905,7 +1037,7 @@
       if (isServerConfigured()) {
         await apiCall({
           action: "updateProfile",
-          user_id: state.currentUser.user_id,
+          user_id: normId(state.currentUser.user_id),
           display_name,
           bio,
           avatar_url,
@@ -923,6 +1055,7 @@
     }
 
     function renderAll() {
+      applyTheme();
       renderAuthCard();
       renderFeed();
       if (!document.getElementById("tab-search").classList.contains("hidden")) {
@@ -943,6 +1076,16 @@
     }
     renderAll();
     syncFromServer();
+
+    // Auto-refresh linimasa setiap 1 menit
+    setInterval(() => {
+      syncFromServer();
+    }, ONE_MINUTE_MS);
+
+    // Update hitung mundur tombol refresh 5 menit setiap detik
+    setInterval(() => {
+      updateFiveMinRefreshButton();
+    }, 1000);
   </script>
 </body>
 </html>
