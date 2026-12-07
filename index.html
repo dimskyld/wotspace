@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Wotspace — Komunitas Sosmed JKT48</title>
+  <style>
+    :root {
+      --primary: #e60012;
+      --primary-dark: #b8000e;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1c1e21;
+      --muted: #65676b;
+      --border: #e4e6eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Header */
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding: 12px 16px; }
+    .nav-wrap { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: var(--primary); letter-spacing: -0.5px; }
+    .brand span { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 20px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.2s; font-size: 0.9rem; }
+    .nav-btn.active, .nav-btn:hover { background: #ffe8ea; color: var(--primary); }
+
+    /* Layout */
+    main { max-width: 960px; width: 100%; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 260px 1fr; gap: 20px; flex: 1; }
+    @media (max-width: 768px) {
+      main { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+    }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f0f2f5; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
+
+    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; margin-bottom: 10px; background: #fafafa; }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    /* Avatar & User */
+    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #ffd6da; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-oshi { display: inline-block; background: #fff0f1; color: var(--primary); border: 1px solid #ffccd1; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-top: 4px; }
+
+    /* Posts */
+    .post-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .post-user { display: flex; align-items: center; gap: 10px; }
+    .post-content { font-size: 0.96rem; line-height: 1.5; white-space: pre-wrap; margin-bottom: 12px; word-break: break-word; }
+    .post-media { width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 12px; background: #000; }
+    .post-media img { width: 100%; max-height: 460px; object-fit: contain; display: block; background: #f8f8f8; }
+    .post-media iframe, .post-media video { width: 100%; height: 320px; border: none; display: block; }
+    .post-actions { display: flex; gap: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .action-chip { background: none; border: none; color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; }
+    .action-chip:hover, .action-chip.liked { color: var(--primary); background: #fff0f1; }
+
+    /* Comments */
+    .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .comment-item { background: #f7f8fa; padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; }
+    .comment-form { display: flex; gap: 6px; margin-top: 8px; }
+    .comment-form input { margin-bottom: 0; }
+
+    /* DM */
+    .dm-grid { display: grid; grid-template-columns: 200px 1fr; gap: 12px; min-height: 400px; }
+    @media (max-width: 600px) { .dm-grid { grid-template-columns: 1fr; } }
+    .dm-users { border-right: 1px solid var(--border); padding-right: 10px; }
+    .dm-user-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .dm-user-item.active, .dm-user-item:hover { background: #ffe8ea; color: var(--primary); font-weight: 600; }
+    .chat-box { display: flex; flex-direction: column; height: 380px; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 10px; background: #f9fafb; border-radius: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 78%; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; }
+    .bubble.me { align-self: flex-end; background: var(--primary); color: #fff; }
+    .bubble.them { align-self: flex-start; background: #e4e6eb; color: var(--text); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal { background: #fff; max-width: 480px; width: 100%; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal h2 { color: var(--primary); margin-bottom: 10px; font-size: 1.25rem; }
+    .modal p { font-size: 0.92rem; line-height: 1.55; color: #333; margin-bottom: 12px; }
+    .warning-box { background: #fff4f5; border-left: 4px solid var(--primary); padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.88rem; }
+    .hidden { display: none !important; }
+    .status-bar { font-size: 0.78rem; color: var(--muted); text-align: right; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Peringatan Awal Open Source & Aturan Komunitas JKT48 -->
+  <div id="rulesModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>⚠️ Peringatan & Aturan Wotspace</h2>
+      <div class="warning-box">
+        <strong>Perhatian Penting (Platform Open Source):</strong><br>
+        Aplikasi ini bersifat <strong>open source</strong> dan terhubung ke database publik bersama.
+      </div>
+      <p>1. <strong>Dilarang memposting informasi pribadi</strong> (alamat rumah, nomor HP, NIK, kata sandi asli, atau data sensitif lainnya).</p>
+      <p>2. <strong>Dilarang memposting hal negatif</strong>, ujaran kebencian, SARA, fitnah, atau konten tidak pantas.</p>
+      <p>3. <strong>Fokus Topik JKT48:</strong> Harap gunakan Wotspace khusus untuk membahas seputar <strong>JKT48</strong> (theater, showroom/IDN Live, event, member/oshi, lagu, dan diskusi positif sesama fans).</p>
+      <button class="btn" style="width:100%;" onclick="acceptRules()">Saya Mengerti & Setuju</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Wotspace <span>JKT48</span></div>
+      <div class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" onclick="switchTab('feed')">Beranda</button>
+        <button class="nav-btn" onclick="switchTab('members')">Wota / Akun</button>
+        <button class="nav-btn" onclick="switchTab('dm')">Pesan (DM)</button>
+        <button class="nav-btn" onclick="switchTab('profile')">Profil & Pengaturan</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="card" id="authCard"></div>
+      <div class="card">
+        <h4 style="margin-bottom:8px; font-size:0.95rem;">Status Sinkronisasi</h4>
+        <p id="syncStatus" style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Menunggu koneksi...</p>
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-bottom:6px;" onclick="syncFromServer()">🔄 Segarkan Data Server</button>
+        <button class="btn btn-outline btn-sm" style="width:100%; color:#b8000e; border-color:#ffccd1;" onclick="resetLocalProgress()">🗑️ Reset Progres Lokal</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <section>
+      <!-- TAB FEED -->
+      <div id="tab-feed">
+        <div class="card" id="composerCard">
+          <h4 style="margin-bottom:10px;">Bagikan Cerita JKT48 Kamu</h4>
+          <textarea id="postText" rows="3" placeholder="Ceritakan pengalaman theater, mabar, atau update oshi JKT48 hari ini..."></textarea>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+            <input type="file" id="postMediaFile" accept="image/*,video/*" style="width:auto; margin:0; font-size:0.82rem;" />
+            <button class="btn" id="btnPublish" onclick="createPost()">Posting</button>
+          </div>
+        </div>
+        <div class="status-bar" id="feedInfo">Memuat linimasa JKT48...</div>
+        <div id="feedList"></div>
+      </div>
+
+      <!-- TAB MEMBERS / FOLLOW -->
+      <div id="tab-members" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Komunitas Wota Terdaftar</h3>
+          <div id="membersList"></div>
+        </div>
+      </div>
+
+      <!-- TAB DM -->
+      <div id="tab-dm" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Direct Message (DM) Sesama Fans</h3>
+          <div class="dm-grid">
+            <div class="dm-users" id="dmUserList"></div>
+            <div class="chat-box">
+              <div id="dmHeader" style="font-weight:700; margin-bottom:8px; font-size:0.92rem;">Pilih pengguna untuk mulai chat</div>
+              <div class="chat-messages" id="dmMessages"></div>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="dmInput" placeholder="Tulis pesan..." style="margin:0;" onkeypress="if(event.key==='Enter') sendDM()" />
+                <button class="btn" onclick="sendDM()">Kirim</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB PROFIL & PENGATURAN -->
+      <div id="tab-profile" class="hidden">
+        <div class="card" id="profileEditorCard"></div>
+        <div class="card">
+          <h4 style="margin-bottom:8px;">Konfigurasi Koneksi Google Apps Script</h4>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Tempel URL Web App Google Apps Script Anda agar semua pengguna tersinkronisasi online ke Drive & Spreadsheet.</p>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button class="btn btn-sm" onclick="saveGasUrl()">Simpan URL Server</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Ganti dengan URL Web App Google Apps Script Anda setelah Deploy
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbystqpgR1PF_i1LlCyutXtw-3_AdVydZNtmygIUUasDn8y8zHqDeLqonmoh01cVrmDj/exec";
+
+    const STORAGE_KEY = "wotspace_jkt48_state_v1";
+    let state = {
+      gasUrl: DEFAULT_GAS_URL,
+      rulesAccepted: false,
+      currentUser: null,
+      users: [
+        { user_id: "usr_demo", username: "admin_jkt48", display_name: "Admin Wotspace", password_hash: "admin123", bio: "Akun resmi komunitas Wotspace JKT48", avatar_url: "", oshi: "Freya Jayawardana" }
+      ],
+      posts: [
+        { post_id: "post_welcome", user_id: "usr_demo", username: "admin_jkt48", display_name: "Admin Wotspace", avatar_url: "", content: "Selamat datang di Wotspace! Mari diskusi positif seputar JKT48, setlist theater, dan oshi favorit kalian di sini.", media_type: "none", media_url: "", likes_json: "[]", created_at: new Date().toISOString() }
+      ],
+      comments: [],
+      follows: [],
+      messages: [],
+      activeDmUserId: null
+    };
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.error(e); }
+    }
+
+    function resetLocalProgress() {
+      if (confirm("Yakin ingin mereset seluruh progres lokal dan keluar dari akun di browser ini?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    function acceptRules() {
+      state.rulesAccepted = true;
+      saveLocalState();
+      document.getElementById("rulesModal").classList.add("hidden");
+    }
+
+    function isServerConfigured() {
+      return state.gasUrl && state.gasUrl.startsWith("https://script.google.com/");
+    }
+
+    async function apiCall(payload) {
+      if (!isServerConfigured()) return null;
+      const res = await fetch(state.gasUrl, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function syncFromServer() {
+      const statusEl = document.getElementById("syncStatus");
+      if (!isServerConfigured()) {
+        statusEl.textContent = "Mode Offline Lokal (Tempel URL Apps Script di Profil untuk online).";
+        renderAll();
+        return;
+      }
+      statusEl.textContent = "Menyinkronkan dengan Google Sheets & Drive...";
+      try {
+        const res = await fetch(state.gasUrl + "?action=getAll");
+        const data = await res.json();
+        if (data.status === "ok") {
+          if (data.users && data.users.length) state.users = data.users;
+          if (data.posts) state.posts = data.posts;
+          if (data.comments) state.comments = data.comments;
+          if (data.follows) state.follows = data.follows;
+          if (data.messages) state.messages = data.messages;
+          if (state.currentUser) {
+            const refreshed = state.users.find(u => u.user_id === state.currentUser.user_id);
+            if (refreshed) state.currentUser = refreshed;
+          }
+          saveLocalState();
+          statusEl.textContent = "Tersinkronisasi online (" + new Date().toLocaleTimeString() + ")";
+        }
+      } catch (err) {
+        statusEl.textContent = "Gagal koneksi server, menggunakan data lokal tersimpan.";
+      }
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      ["feed", "members", "dm", "profile"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn, idx) => {
+        const map = ["feed", "members", "dm", "profile"];
+        btn.classList.toggle("active", map[idx] === tab);
+      });
+      renderAll();
+    }
+
+    // Auth & Profil
+    function renderAuthCard() {
+      const box = document.getElementById("authCard");
+      if (!state.currentUser) {
+        box.innerHTML = `
+          <h3 style="margin-bottom:10px;">Masuk / Daftar Wota</h3>
+          <input type="text" id="authUser" placeholder="Username (tanpa spasi)" />
+          <input type="text" id="authName" placeholder="Nama Tampilan (untuk daftar)" />
+          <input type="text" id="authOshi" placeholder="Oshi JKT48 (misal: Freya, Christy)" />
+          <input type="password" id="authPass" placeholder="Password" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn" style="flex:1;" onclick="loginUser()">Masuk</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="registerUser()">Daftar</button>
+          </div>
+          <p style="font-size:0.76rem; color:var(--muted); margin-top:8px;">Demo: <b>admin_jkt48</b> / <b>admin123</b></p>
+        `;
+      } else {
+        const u = state.currentUser;
+        const followers = state.follows.filter(f => f.following_id === u.user_id).length;
+        const following = state.follows.filter(f => f.follower_id === u.user_id).length;
+        box.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div class="avatar">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
+            <div>
+              <div style="font-weight:700;">${escapeHtml(u.display_name)}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">@${escapeHtml(u.username)}</div>
+            </div>
+          </div>
+          <span class="badge-oshi">❤️ Oshi: ${escapeHtml(u.oshi || 'JKT48')}</span>
+          <p style="font-size:0.85rem; margin:10px 0; color:#444;">${escapeHtml(u.bio || '')}</p>
+          <div style="display:flex; gap:12px; font-size:0.82rem; margin-bottom:12px;">
+            <span><b>${followers}</b> Pengikut</span>
+            <span><b>${following}</b> Mengikuti</span>
+          </div>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="logoutUser()">Keluar Akun</button>
+        `;
+      }
+    }
+
+    function loginUser() {
+      const uname = document.getElementById("authUser").value.trim();
+      const pass = document.getElementById("authPass").value.trim();
+      const found = state.users.find(u => u.username.toLowerCase() === uname.toLowerCase() && String(u.password_hash) === pass);
+      if (!found) return alert("Username atau password salah!");
+      state.currentUser = found;
+      saveLocalState();
+      renderAll();
+    }
+
+    async function registerUser() {
+      const username = document.getElementById("authUser").value.trim().replace(/\s+/g, "_");
+      const display_name = document.getElementById("authName").value.trim() || username;
+      const oshi = document.getElementById("authOshi").value.trim() || "JKT48";
+      const password = document.getElementById("authPass").value.trim();
+      if (!username || !password) return alert("Username dan password wajib diisi!");
+      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        return alert("Username sudah digunakan!");
+      }
+      const newUser = {
+        user_id: "usr_" + Date.now(),
+        username,
+        display_name,
+        password_hash: password,
+        bio: "Fans JKT48 di Wotspace",
+        avatar_url: "",
+        oshi,
+        created_at: new Date().toISOString()
+      };
+      state.users.push(newUser);
+      state.currentUser = newUser;
+      saveLocalState();
+      renderAll();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "register", username, display_name, password, bio: newUser.bio, oshi });
+        syncFromServer();
+      }
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      saveLocalState();
+      renderAll();
+    }
+
+    // File helper (Base64)
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Postingan + Foto/Video
+    async function createPost() {
+      if (!state.currentUser) return alert("Silakan masuk atau daftar akun terlebih dahulu!");
+      const content = document.getElementById("postText").value.trim();
+      const fileInput = document.getElementById("postMediaFile");
+      const file = fileInput.files[0];
+      if (!content && !file) return alert("Tulis sesuatu atau pilih foto/video!");
+
+      const btn = document.getElementById("btnPublish");
+      btn.disabled = true;
+      btn.textContent = "Mengunggah...";
+
+      let media_type = "none";
+      let media_url = "";
+
+      if (file) {
+        media_type = file.type.startsWith("video/") ? "video" : "image";
+        const dataUrl = await fileToBase64(file);
+        if (isServerConfigured()) {
+          const base64Data = dataUrl.split(",")[1];
+          const up = await apiCall({
+            action: "uploadMedia",
+            fileName: Date.now() + "_" + file.name,
+            mimeType: file.type,
+            base64: base64Data
+          });
+          media_url = (up && up.status === "ok") ? up.url : dataUrl;
+        } else {
+          media_url = dataUrl;
+        }
+      }
+
+      const newPost = {
+        post_id: "post_" + Date.now(),
+        user_id: state.currentUser.user_id,
+        username: state.currentUser.username,
+        display_name: state.currentUser.display_name,
+        avatar_url: state.currentUser.avatar_url || "",
+        content,
+        media_type,
+        media_url,
+        likes_json: "[]",
+        created_at: new Date().toISOString()
+      };
+
+      state.posts.unshift(newPost);
+      saveLocalState();
+      document.getElementById("postText").value = "";
+      fileInput.value = "";
+      renderFeed();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "createPost", ...newPost });
+        syncFromServer();
+      }
+      btn.disabled = false;
+      btn.textContent = "Posting";
+    }
+
+    async function toggleLike(postId) {
+      if (!state.currentUser) return alert("Masuk akun untuk menyukai postingan!");
+      const post = state.posts.find(p => p.post_id === postId);
+      if (!post) return;
+      let likes = [];
+      try { likes = JSON.parse(post.likes_json || "[]"); } catch (e) {}
+      const idx = likes.indexOf(state.currentUser.user_id);
+      if (idx > -1) likes.splice(idx, 1);
+      else likes.push(state.currentUser.user_id);
+      post.likes_json = JSON.stringify(likes);
+      saveLocalState();
+      renderFeed();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "toggleLike", post_id: postId, user_id: state.currentUser.user_id });
+      }
+    }
+
+    async function addComment(postId) {
+      if (!state.currentUser) return alert("Masuk akun untuk membalas postingan!");
+      const input = document.getElementById("cmt-input-" + postId);
+      const text = input.value.trim();
+      if (!text) return;
+      const cmt = {
+        comment_id: "cmt_" + Date.now(),
+        post_id: postId,
+        user_id: state.currentUser.user_id,
+        username: state.currentUser.username,
+        display_name: state.currentUser.display_name,
+        text,
+        created_at: new Date().toISOString()
+      };
+      state.comments.push(cmt);
+      saveLocalState();
+      input.value = "";
+      renderFeed();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "addComment", ...cmt });
+      }
+    }
+
+    function renderFeed() {
+      const list = document.getElementById("feedList");
+      document.getElementById("feedInfo").textContent = `Menampilkan ${state.posts.length} postingan komunitas JKT48`;
+      const sorted = [...state.posts].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      list.innerHTML = sorted.map(p => {
+        let likes = [];
+        try { likes = JSON.parse(p.likes_json || "[]"); } catch (e) {}
+        const isLiked = state.currentUser && likes.includes(state.currentUser.user_id);
+        const postComments = state.comments.filter(c => c.post_id === p.post_id);
+
+        let mediaHtml = "";
+        if (p.media_type === "image" && p.media_url) {
+          mediaHtml = `<div class="post-media"><img src="${p.media_url}" alt="Foto JKT48" loading="lazy" /></div>`;
+        } else if (p.media_type === "video" && p.media_url) {
+          mediaHtml = p.media_url.includes("drive.google.com")
+            ? `<div class="post-media"><iframe src="${p.media_url}" allow="autoplay"></iframe></div>`
+            : `<div class="post-media"><video src="${p.media_url}" controls></video></div>`;
+        }
+
+        return `
+          <div class="card">
+            <div class="post-header">
+              <div class="post-user">
+                <div class="avatar">${p.avatar_url ? `<img src="${p.avatar_url}" />` : (p.display_name || "W")[0].toUpperCase()}</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.95rem;">${escapeHtml(p.display_name)}</div>
+                  <div style="font-size:0.78rem; color:var(--muted);">@${escapeHtml(p.username)} · ${new Date(p.created_at).toLocaleString('id-ID')}</div>
+                </div>
+              </div>
+            </div>
+            <div class="post-content">${escapeHtml(p.content)}</div>
+            ${mediaHtml}
+            <div class="post-actions">
+              <button class="action-chip ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.post_id}')">❤️ ${likes.length} Suka</button>
+              <span class="action-chip">💬 ${postComments.length} Balasan</span>
+            </div>
+            <div class="comments-box">
+              ${postComments.map(c => `
+                <div class="comment-item">
+                  <strong>${escapeHtml(c.display_name)}</strong> <span style="color:var(--muted); font-size:0.75rem;">@${escapeHtml(c.username)}</span><br/>
+                  ${escapeHtml(c.text)}
+                </div>
+              `).join("")}
+              <div class="comment-form">
+                <input type="text" id="cmt-input-${p.post_id}" placeholder="Tulis balasan positif..." onkeypress="if(event.key==='Enter') addComment('${p.post_id}')" />
+                <button class="btn btn-sm" onclick="addComment('${p.post_id}')">Balas</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Follow & Daftar Member
+    async function toggleFollow(targetId) {
+      if (!state.currentUser) return alert("Masuk akun untuk mengikuti user!");
+      const idx = state.follows.findIndex(f => f.follower_id === state.currentUser.user_id && f.following_id === targetId);
+      if (idx > -1) {
+        state.follows.splice(idx, 1);
+      } else {
+        state.follows.push({ follow_id: "flw_" + Date.now(), follower_id: state.currentUser.user_id, following_id: targetId, created_at: new Date().toISOString() });
+      }
+      saveLocalState();
+      renderAll();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "toggleFollow", follower_id: state.currentUser.user_id, following_id: targetId });
+      }
+    }
+
+    function openDmWith(userId) {
+      state.activeDmUserId = userId;
+      switchTab("dm");
+    }
+
+    function renderMembers() {
+      const box = document.getElementById("membersList");
+      box.innerHTML = state.users.map(u => {
+        const isMe = state.currentUser && state.currentUser.user_id === u.user_id;
+        const isFollowing = state.currentUser && state.follows.some(f => f.follower_id === state.currentUser.user_id && f.following_id === u.user_id);
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="avatar">${u.avatar_url ? `<img src="${u.avatar_url}" />` : u.display_name[0].toUpperCase()}</div>
+              <div>
+                <div style="font-weight:700;">${escapeHtml(u.display_name)} <span style="font-weight:400; color:var(--muted); font-size:0.82rem;">@${escapeHtml(u.username)}</span></div>
+                <div style="font-size:0.8rem; color:#555;">${escapeHtml(u.bio || '')} · <b>Oshi: ${escapeHtml(u.oshi || 'JKT48')}</b></div>
+              </div>
+            </div>
+            ${!isMe ? `
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm ${isFollowing ? 'btn-outline' : ''}" onclick="toggleFollow('${u.user_id}')">${isFollowing ? 'Mengikuti' : '+ Ikuti'}</button>
+                <button class="btn btn-outline btn-sm" onclick="openDmWith('${u.user_id}')">DM</button>
+              </div>
+            ` : `<span style="font-size:0.8rem; color:var(--muted);">Akun Anda</span>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Direct Message (DM)
+    function renderDM() {
+      const userListEl = document.getElementById("dmUserList");
+      const msgBoxEl = document.getElementById("dmMessages");
+      const headerEl = document.getElementById("dmHeader");
+
+      if (!state.currentUser) {
+        userListEl.innerHTML = "<p style='font-size:0.85rem; color:var(--muted);'>Masuk akun untuk menggunakan DM.</p>";
+        msgBoxEl.innerHTML = "";
+        return;
+      }
+
+      const others = state.users.filter(u => u.user_id !== state.currentUser.user_id);
+      if (!state.activeDmUserId && others.length) state.activeDmUserId = others[0].user_id;
+
+      userListEl.innerHTML = others.map(u => `
+        <div class="dm-user-item ${state.activeDmUserId === u.user_id ? 'active' : ''}" onclick="state.activeDmUserId='${u.user_id}'; renderDM();">
+          <div class="avatar" style="width:30px; height:30px; font-size:0.8rem;">${u.display_name[0].toUpperCase()}</div>
+          <span style="font-size:0.86rem; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.display_name)}</span>
+        </div>
+      `).join("");
+
+      const target = others.find(u => u.user_id === state.activeDmUserId);
+      if (!target) return;
+      headerEl.textContent = `Chat dengan ${target.display_name} (@${target.username})`;
+
+      const convo = state.messages.filter(m =>
+        (m.sender_id === state.currentUser.user_id && m.receiver_id === target.user_id) ||
+        (m.sender_id === target.user_id && m.receiver_id === state.currentUser.user_id)
+      ).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+      msgBoxEl.innerHTML = convo.length ? convo.map(m => `
+        <div class="bubble ${m.sender_id === state.currentUser.user_id ? 'me' : 'them'}">
+          ${escapeHtml(m.text)}
+        </div>
+      `).join("") : "<p style='font-size:0.85rem; color:var(--muted); text-align:center; margin-top:20px;'>Belum ada pesan. Sapa sesama fans JKT48!</p>";
+      msgBoxEl.scrollTop = msgBoxEl.scrollHeight;
+    }
+
+    async function sendDM() {
+      if (!state.currentUser || !state.activeDmUserId) return;
+      const input = document.getElementById("dmInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msg = {
+        msg_id: "msg_" + Date.now(),
+        sender_id: state.currentUser.user_id,
+        receiver_id: state.activeDmUserId,
+        sender_name: state.currentUser.display_name,
+        text,
+        created_at: new Date().toISOString()
+      };
+      state.messages.push(msg);
+      saveLocalState();
+      input.value = "";
+      renderDM();
+
+      if (isServerConfigured()) {
+        await apiCall({ action: "sendDM", ...msg });
+      }
+    }
+
+    // Edit Profil
+    function renderProfileEditor() {
+      const card = document.getElementById("profileEditorCard");
+      document.getElementById("gasUrlInput").value = isServerConfigured() ? state.gasUrl : "";
+      if (!state.currentUser) {
+        card.innerHTML = "<p>Silakan masuk atau buat akun di panel samping untuk mengedit profil.</p>";
+        return;
+      }
+      const u = state.currentUser;
+      card.innerHTML = `
+        <h3 style="margin-bottom:12px;">Edit Profil Wota</h3>
+        <label style="font-size:0.82rem; font-weight:600;">Nama Tampilan</label>
+        <input type="text" id="editDisplayName" value="${escapeHtml(u.display_name)}" />
+        <label style="font-size:0.82rem; font-weight:600;">Oshi JKT48</label>
+        <input type="text" id="editOshi" value="${escapeHtml(u.oshi || '')}" />
+        <label style="font-size:0.82rem; font-weight:600;">Bio Singkat</label>
+        <textarea id="editBio" rows="2">${escapeHtml(u.bio || '')}</textarea>
+        <label style="font-size:0.82rem; font-weight:600;">Foto Profil Baru (Opsional)</label>
+        <input type="file" id="editAvatarFile" accept="image/*" />
+        <button class="btn" onclick="saveProfile()">Simpan Perubahan Profil</button>
+      `;
+    }
+
+    async function saveProfile() {
+      if (!state.currentUser) return;
+      const display_name = document.getElementById("editDisplayName").value.trim() || state.currentUser.display_name;
+      const oshi = document.getElementById("editOshi").value.trim();
+      const bio = document.getElementById("editBio").value.trim();
+      const avatarFile = document.getElementById("editAvatarFile").files[0];
+
+      let avatar_url = state.currentUser.avatar_url;
+      if (avatarFile) {
+        const dataUrl = await fileToBase64(avatarFile);
+        if (isServerConfigured()) {
+          const up = await apiCall({
+            action: "uploadMedia",
+            fileName: "avatar_" + state.currentUser.user_id + "_" + avatarFile.name,
+            mimeType: avatarFile.type,
+            base64: dataUrl.split(",")[1]
+          });
+          avatar_url = (up && up.status === "ok") ? up.url : dataUrl;
+        } else {
+          avatar_url = dataUrl;
+        }
+      }
+
+      state.currentUser.display_name = display_name;
+      state.currentUser.oshi = oshi;
+      state.currentUser.bio = bio;
+      state.currentUser.avatar_url = avatar_url;
+
+      const idx = state.users.findIndex(u => u.user_id === state.currentUser.user_id);
+      if (idx > -1) state.users[idx] = { ...state.currentUser };
+
+      saveLocalState();
+      renderAll();
+      alert("Profil berhasil diperbarui!");
+
+      if (isServerConfigured()) {
+        await apiCall({
+          action: "updateProfile",
+          user_id: state.currentUser.user_id,
+          display_name,
+          bio,
+          avatar_url,
+          oshi
+        });
+      }
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById("gasUrlInput").value.trim();
+      state.gasUrl = url || DEFAULT_GAS_URL;
+      saveLocalState();
+      syncFromServer();
+      alert("URL Server disimpan!");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderAuthCard();
+      renderFeed();
+      renderMembers();
+      renderDM();
+      renderProfileEditor();
+    }
+
+    // Inisialisasi
+    loadLocalState();
+    if (state.rulesAccepted) {
+      document.getElementById("rulesModal").classList.add("hidden");
+    }
+    renderAll();
+    syncFromServer();
+  </script>
+</body>
+</html>
