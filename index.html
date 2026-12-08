@@ -50,7 +50,6 @@
       min-height: 100vh;
     }
 
-    /* Layout Grid */
     .app-container {
       display: flex;
       max-width: 1120px;
@@ -58,7 +57,6 @@
       min-height: 100vh;
     }
 
-    /* Left Sidebar (Desktop) */
     .sidebar {
       width: 240px;
       position: sticky;
@@ -129,7 +127,6 @@
       color: var(--accent);
     }
 
-    /* Main Feed Column */
     .main-column {
       flex: 1;
       max-width: 620px;
@@ -167,7 +164,6 @@
       gap: 10px;
     }
 
-    /* Right Panel (Desktop) */
     .right-panel {
       width: 260px;
       padding: 20px 16px;
@@ -184,7 +180,6 @@
       margin-bottom: 16px;
     }
 
-    /* Buttons & Inputs */
     .btn {
       padding: 9px 18px;
       border-radius: 999px;
@@ -246,7 +241,6 @@
       transform: rotate(8deg);
     }
 
-    /* Composer */
     .composer {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-color);
@@ -273,6 +267,7 @@
 
     .composer-body {
       flex: 1;
+      min-width: 0;
     }
 
     .composer textarea {
@@ -294,6 +289,8 @@
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border-color);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .media-preview {
@@ -325,7 +322,6 @@
       cursor: pointer;
     }
 
-    /* Post Card */
     .post-card {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-color);
@@ -405,6 +401,7 @@
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
     }
 
     .post-media img {
@@ -452,7 +449,6 @@
       color: var(--like-color);
     }
 
-    /* Comments Section */
     .comments-box {
       margin-top: 12px;
       padding-top: 12px;
@@ -500,7 +496,6 @@
       border-color: var(--accent);
     }
 
-    /* Manual Refresh Banner (Every 7 minutes) */
     .manual-refresh-pill {
       position: fixed;
       top: 72px;
@@ -526,7 +521,6 @@
       100% { transform: translate(-50%, 0); opacity: 1; }
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -575,7 +569,6 @@
       color: var(--text-secondary);
     }
 
-    /* Profile & DM Views */
     .profile-banner {
       padding: 24px 20px;
       border-bottom: 1px solid var(--border-color);
@@ -618,7 +611,6 @@
       border-bottom-left-radius: 4px;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 80px;
@@ -636,7 +628,6 @@
       display: none;
     }
 
-    /* Mobile Bottom Bar */
     .mobile-nav {
       display: none;
       position: fixed;
@@ -663,13 +654,11 @@
 </head>
 <body>
 
-  <!-- Tombol Refresh Manual Muncul Tiap 7 Menit -->
   <button id="manualRefreshBtn" class="manual-refresh-pill" onclick="manualRefreshFeed()">
     <span>↻</span> Refresh Beranda Sekarang
   </button>
 
   <div class="app-container">
-    <!-- Sidebar Desktop -->
     <aside class="sidebar">
       <div>
         <div class="brand" onclick="switchView('feed')">
@@ -687,7 +676,6 @@
       <div id="sidebarAuthBox"></div>
     </aside>
 
-    <!-- Main Content Column -->
     <main class="main-column">
       <header class="top-header">
         <div class="header-title" id="headerTitle">Beranda JKT48</div>
@@ -700,7 +688,6 @@
 
       <!-- VIEW: BERANDA -->
       <section id="view-feed">
-        <!-- Composer Post (Tampil jika login) -->
         <div id="composerContainer" class="composer" style="display:none;">
           <div class="avatar" id="composerAvatar">W</div>
           <div class="composer-body">
@@ -712,13 +699,13 @@
                   🖼️ Foto / Video
                   <input type="file" id="mediaInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(event)">
                 </label>
+                <span id="mediaFileLabel" style="font-size:12px; color:var(--text-secondary);"></span>
               </div>
               <button class="btn btn-primary btn-sm" id="btnPublish" onclick="submitPost()">Posting</button>
             </div>
           </div>
         </div>
 
-        <!-- Banner Ajakan Login untuk Pengunjung -->
         <div id="guestBanner" style="padding:14px 20px; border-bottom:1px solid var(--border-color); background:var(--accent-soft); display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <span style="font-size:13px; font-weight:600;">Mode Pengunjung: Kamu bisa melihat linimasa. Masuk untuk posting, like, & DM!</span>
           <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -742,7 +729,7 @@
         <div id="profilePostsList"></div>
       </section>
 
-      <!-- VIEW: DIRECT MESSAGE (MUTUAL FOLLOW ONLY) -->
+      <!-- VIEW: DIRECT MESSAGE -->
       <section id="view-dm" style="display:none;">
         <div id="dmListContainer" style="padding:20px;"></div>
         <div id="dmChatRoom" class="dm-container" style="display:none;">
@@ -759,7 +746,6 @@
       </section>
     </main>
 
-    <!-- Right Panel Desktop -->
     <aside class="right-panel">
       <div class="info-card">
         <h4 style="font-size:15px; margin-bottom:8px;">📌 Aturan Wotspace</h4>
@@ -776,7 +762,6 @@
     </aside>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav">
     <button class="action-btn" onclick="switchView('feed')">🏠</button>
     <button class="action-btn" onclick="switchView('search')">🔍</button>
@@ -797,7 +782,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: AUTH (MENU DAFTAR & LOGIN TERPISAH) -->
+  <!-- MODAL 2: AUTH -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -805,13 +790,11 @@
         <button class="icon-btn" onclick="closeAuthModal()">✕</button>
       </div>
 
-      <!-- Tab Switcher Terpisah -->
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; background:var(--bg-secondary); padding:4px; border-radius:12px;">
         <button id="tabLoginBtn" class="btn btn-sm" onclick="switchAuthTab('login')">Login Akun</button>
         <button id="tabRegisterBtn" class="btn btn-sm" onclick="switchAuthTab('register')">Daftar Akun</button>
       </div>
 
-      <!-- FORM LOGIN -->
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label>User ID</label>
@@ -824,7 +807,6 @@
         <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">Masuk Sekarang</button>
       </form>
 
-      <!-- FORM DAFTAR -->
       <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
         <div class="form-group">
           <label>Nama Tampilan</label>
@@ -852,7 +834,32 @@
     </div>
   </div>
 
-  <!-- MODAL 3: PERINGATAN PASSWORD SETELAH LOGIN -->
+  <!-- MODAL 3: EDIT PROFIL -->
+  <div id="editProfileModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 class="modal-title" style="margin:0;">Edit Profil</h3>
+        <button class="icon-btn" onclick="closeEditProfileModal()">✕</button>
+      </div>
+      <form id="editProfileForm" onsubmit="handleUpdateProfile(event)">
+        <div class="form-group">
+          <label>Nama Tampilan</label>
+          <input type="text" id="editName" class="input-field" required>
+        </div>
+        <div class="form-group">
+          <label>Oshi JKT48</label>
+          <input type="text" id="editOshi" class="input-field" placeholder="Contoh: Freya / Marsha / Christy" required>
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="editBio" class="input-field" rows="3" placeholder="Tulis bio kamu..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnSaveProfile">Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PERINGATAN PASSWORD SETELAH LOGIN -->
   <div id="loginSuccessWarningModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:32px; margin-bottom:10px;">🔐</div>
@@ -867,28 +874,28 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // Konfigurasi internal terenkapsulasi (tidak tampil di UI)
     const _0xAPI = (() => {
       const _u = "https://script.google.com/macros/s/AKfycbzBnMbQdtV7V4hxxiNACKL4UpgUQqUpAgeW2rjQfoY6I__ZN6sh-LOUrKrziKE3M2WDLg/exec";
       return {
         call: async (payload) => {
+          const body = new URLSearchParams();
+          body.append("payload", JSON.stringify(payload));
           const res = await fetch(_u, {
             method: "POST",
-            body: JSON.stringify(payload)
+            body: body
           });
-          return await res.json();
+          const text = await res.text();
+          return JSON.parse(text);
         }
       };
     })();
 
-    // State Aplikasi
     let currentUser = JSON.parse(localStorage.getItem("wotspace_user") || "null");
     let appData = { users: [], posts: [], comments: [], follows: [] };
     let selectedMedia = null;
     let activeDmPartner = null;
     let dmPollTimer = null;
 
-    // Inisialisasi Awal
     window.addEventListener("DOMContentLoaded", () => {
       const savedTheme = localStorage.getItem("wotspace_theme") || "dark";
       document.documentElement.setAttribute("data-theme", savedTheme);
@@ -900,15 +907,8 @@
       updateAuthUI();
       loadFeed();
 
-      // Auto-refresh linimasa setiap 2 menit (120.000 ms)
-      setInterval(() => {
-        loadFeed(true);
-      }, 120000);
-
-      // Munculkan tombol refresh manual setiap 7 menit (420.000 ms)
-      setInterval(() => {
-        document.getElementById("manualRefreshBtn").style.display = "inline-flex";
-      }, 420000);
+      setInterval(() => { loadFeed(true); }, 120000);
+      setInterval(() => { document.getElementById("manualRefreshBtn").style.display = "inline-flex"; }, 420000);
     });
 
     function closeWelcomeWarning() {
@@ -930,7 +930,6 @@
       setTimeout(() => { t.style.display = "none"; }, 3200);
     }
 
-    // --- NAVIGASI VIEW ---
     function switchView(viewName) {
       ["feed", "search", "profile", "dm"].forEach(v => {
         document.getElementById("view-" + v).style.display = (v === viewName) ? "block" : "none";
@@ -952,7 +951,6 @@
       }
     }
 
-    // --- AUTHENTICATION ---
     function updateAuthUI() {
       const sidebarBox = document.getElementById("sidebarAuthBox");
       const mobileTop = document.getElementById("mobileTopAuth");
@@ -1065,7 +1063,6 @@
           closeAuthModal();
           updateAuthUI();
           renderFeed();
-          // Peringatan jaga password agar tidak bocor
           document.getElementById("loginSuccessWarningModal").classList.add("active");
         } else {
           alert(res.message);
@@ -1086,7 +1083,56 @@
       showToast("Berhasil keluar akun.");
     }
 
-    // --- FEED & POSTING ---
+    // --- EDIT PROFIL ---
+    function openEditProfileModal() {
+      if (!currentUser) return openAuthModal("login");
+      document.getElementById("editName").value = currentUser.name || "";
+      document.getElementById("editOshi").value = currentUser.oshi || "";
+      document.getElementById("editBio").value = currentUser.bio || "";
+      document.getElementById("editProfileModal").classList.add("active");
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById("editProfileModal").classList.remove("active");
+    }
+
+    async function handleUpdateProfile(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const btn = document.getElementById("btnSaveProfile");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const res = await _0xAPI.call({
+          action: "updateProfile",
+          userId: currentUser.userId,
+          name: document.getElementById("editName").value.trim(),
+          oshi: document.getElementById("editOshi").value.trim(),
+          bio: document.getElementById("editBio").value.trim()
+        });
+
+        if (res.status === "success") {
+          currentUser = res.user;
+          localStorage.setItem("wotspace_user", JSON.stringify(currentUser));
+          closeEditProfileModal();
+          updateAuthUI();
+          await loadFeed(true);
+          openUserProfile(currentUser.userId);
+          showToast("Profil berhasil diperbarui!");
+        } else {
+          alert(res.message || "Gagal memperbarui profil.");
+        }
+      } catch (err) {
+        showToast("Kesalahan jaringan saat menyimpan profil.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Perubahan";
+      }
+    }
+
+    // --- FEED & POSTING MEDIA ---
     async function loadFeed(silent = false) {
       const indicator = document.getElementById("syncIndicator");
       indicator.textContent = "Memuat...";
@@ -1094,6 +1140,13 @@
         const res = await _0xAPI.call({ action: "getFeed" });
         if (res.status === "success") {
           appData = res;
+          if (currentUser) {
+            const freshUser = appData.users.find(u => u.userId === currentUser.userId);
+            if (freshUser) {
+              currentUser = freshUser;
+              localStorage.setItem("wotspace_user", JSON.stringify(currentUser));
+            }
+          }
           renderFeed();
           indicator.textContent = "Terbaru";
         }
@@ -1112,15 +1165,24 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      if (file.size > 15 * 1024 * 1024) {
-        showToast("Ukuran maksimal file 15MB agar upload lancar.");
+      const isImage = file.type.startsWith("image/");
+      const isVideo = file.type.startsWith("video/");
+
+      if (!isImage && !isVideo) {
+        showToast("Format file tidak didukung. Pilih gambar atau video.");
+        return;
+      }
+
+      const maxBytes = isVideo ? 25 * 1024 * 1024 : 10 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showToast(isVideo ? "Ukuran video maksimal 25MB." : "Ukuran gambar maksimal 10MB.");
         return;
       }
 
       const reader = new FileReader();
       reader.onload = function(e) {
         const base64Full = e.target.result;
-        const base64Data = base64Full.split(",")[1];
+        const base64Data = base64Full.split(",")[1] || "";
         selectedMedia = {
           base64: base64Data,
           mime: file.type,
@@ -1128,12 +1190,13 @@
           previewUrl: base64Full
         };
 
+        document.getElementById("mediaFileLabel").textContent = file.name;
         const previewBox = document.getElementById("mediaPreviewBox");
         previewBox.style.display = "block";
-        if (file.type.startsWith("image/")) {
-          previewBox.innerHTML = `<img src="${base64Full}"><button class="remove-media" onclick="clearMedia()">✕</button>`;
+        if (isImage) {
+          previewBox.innerHTML = `<img src="${base64Full}"><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
         } else {
-          previewBox.innerHTML = `<video src="${base64Full}" controls></video><button class="remove-media" onclick="clearMedia()">✕</button>`;
+          previewBox.innerHTML = `<video src="${base64Full}" controls></video><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
         }
       };
       reader.readAsDataURL(file);
@@ -1142,6 +1205,7 @@
     function clearMedia() {
       selectedMedia = null;
       document.getElementById("mediaInput").value = "";
+      document.getElementById("mediaFileLabel").textContent = "";
       document.getElementById("mediaPreviewBox").style.display = "none";
       document.getElementById("mediaPreviewBox").innerHTML = "";
     }
@@ -1156,7 +1220,7 @@
 
       const btn = document.getElementById("btnPublish");
       btn.disabled = true;
-      btn.textContent = "Mengunggah...";
+      btn.textContent = selectedMedia ? "Mengunggah media..." : "Memposting...";
 
       try {
         const payload = {
@@ -1177,10 +1241,10 @@
           showToast("Berhasil diposting ke beranda!");
           await loadFeed();
         } else {
-          showToast("Gagal memposting.");
+          alert(res.message || "Gagal memposting media.");
         }
       } catch (e) {
-        showToast("Gagal terhubung saat mengunggah.");
+        showToast("Gagal mengunggah postingan. Coba file yang lebih kecil.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Posting";
@@ -1208,14 +1272,12 @@
       }
     }
 
-    // --- LIKE & KOMENTAR ---
     async function handleLike(postId) {
       if (!currentUser) {
         showToast("Silakan login untuk menyukai postingan!");
         return openAuthModal("login");
       }
 
-      // Optimistic Realtime UI Update
       const post = appData.posts.find(p => p.postId === postId);
       if (post) {
         const idx = post.likes.indexOf(currentUser.userId);
@@ -1300,12 +1362,11 @@
 
         let mediaHtml = "";
         if (post.mediaType === "image" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" alt="Media"></div>`;
+          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" alt="Media" onerror="this.style.display='none'"></div>`;
         } else if (post.mediaType === "video" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><iframe src="${post.mediaUrl}" allow="autoplay"></iframe></div>`;
+          mediaHtml = `<div class="post-media"><iframe src="${post.mediaUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
         }
 
-        // Susun komentar utama dan balasan
         const rootComments = postComments.filter(c => !c.parentCommentId);
         const commentsHtml = rootComments.map(c => {
           const replies = postComments.filter(r => r.parentCommentId === c.commentId);
@@ -1366,7 +1427,6 @@
       }).join("");
     }
 
-    // --- SEARCH AKUN, PROFIL & FOLLOW ---
     function renderUserSearch() {
       const q = document.getElementById("searchUserInput").value.toLowerCase().trim();
       const box = document.getElementById("searchUserResults");
@@ -1421,7 +1481,13 @@
       const followingCount = appData.follows.filter(f => f.followerId === user.userId).length;
 
       let actionButtons = "";
-      if (currentUser && currentUser.userId !== user.userId) {
+      if (currentUser && currentUser.userId === user.userId) {
+        actionButtons = `
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn btn-outline btn-sm" onclick="openEditProfileModal()">✏️ Edit Profil</button>
+          </div>
+        `;
+      } else if (currentUser && currentUser.userId !== user.userId) {
         const following = isFollowing(currentUser.userId, user.userId);
         const mutual = isMutualFollow(currentUser.userId, user.userId);
 
@@ -1475,7 +1541,6 @@
       }
     }
 
-    // --- DIRECT MESSAGE (SALING FOLLOW) ---
     function renderDmContacts() {
       const listBox = document.getElementById("dmListContainer");
       const chatRoom = document.getElementById("dmChatRoom");
@@ -1591,4 +1656,4 @@
     }
   </script>
 </body>
-      </html>
+</html>
