@@ -19,7 +19,7 @@
       --accent-soft: rgba(225, 29, 72, 0.14);
       --like-color: #f43f5e;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -45,7 +45,7 @@
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -87,12 +87,6 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.75; }
     }
 
     .nav-list {
@@ -120,7 +114,6 @@
     .nav-item:hover, .nav-item.active {
       background: var(--bg-elevated);
       color: var(--text-primary);
-      transform: translateX(3px);
     }
 
     .nav-item.active {
@@ -133,14 +126,15 @@
       border-right: 1px solid var(--border-color);
       min-height: 100vh;
       padding-bottom: 80px;
+      min-width: 0;
     }
 
     .top-header {
       position: sticky;
       top: 0;
-      background: rgba(10, 10, 12, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 10, 12, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
       padding: 14px 20px;
       display: flex;
@@ -150,7 +144,7 @@
     }
 
     [data-theme="light"] .top-header {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
     }
 
     .header-title {
@@ -195,7 +189,7 @@
     }
 
     .btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .btn-primary {
@@ -236,17 +230,11 @@
       transition: var(--transition);
     }
 
-    .icon-btn:hover {
-      background: var(--bg-elevated);
-      transform: rotate(8deg);
-    }
-
     .composer {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       gap: 12px;
-      animation: fadeIn 0.35s ease;
     }
 
     .avatar {
@@ -299,14 +287,23 @@
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-color);
-      max-height: 280px;
+      background: #000;
     }
 
-    .media-preview img, .media-preview video {
+    .media-preview img {
       width: 100%;
-      max-height: 280px;
-      object-fit: cover;
+      max-height: 320px;
+      object-fit: contain;
       display: block;
+      background: #000;
+    }
+
+    .media-preview video {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      display: block;
+      background: #000;
     }
 
     .remove-media {
@@ -320,6 +317,7 @@
       width: 28px;
       height: 28px;
       cursor: pointer;
+      z-index: 5;
     }
 
     .post-card {
@@ -327,22 +325,8 @@
       border-bottom: 1px solid var(--border-color);
       display: flex;
       gap: 12px;
-      transition: background-color 0.2s ease;
-      animation: slideUp 0.35s ease;
-    }
-
-    .post-card:hover {
-      background-color: rgba(128, 128, 128, 0.03);
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      content-visibility: auto;
+      contain-intrinsic-size: 180px;
     }
 
     .post-main {
@@ -396,26 +380,62 @@
       word-break: break-word;
     }
 
+    /* Frame Media Rapi & Anti-Cut */
     .post-media {
       margin-top: 10px;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border-color);
-      background: var(--bg-secondary);
+      background: #000;
+      width: 100%;
     }
 
     .post-media img {
       width: 100%;
-      max-height: 420px;
-      object-fit: cover;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    .post-media video {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    .video-frame-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 440px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-frame-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
       display: block;
     }
 
-    .post-media iframe {
+    .video-placeholder {
       width: 100%;
-      height: 320px;
-      border: none;
-      display: block;
+      aspect-ratio: 16 / 10;
+      max-height: 300px;
+      padding: 24px 16px;
+      text-align: center;
+      background: var(--bg-elevated);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .post-actions {
@@ -458,7 +478,6 @@
 
     .comments-box.open {
       display: block;
-      animation: fadeIn 0.25s ease;
     }
 
     .comment-item {
@@ -489,7 +508,6 @@
       color: var(--text-primary);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .input-field:focus {
@@ -513,19 +531,12 @@
       display: none;
       align-items: center;
       gap: 8px;
-      animation: bounceIn 0.4s ease;
-    }
-
-    @keyframes bounceIn {
-      0% { transform: translate(-50%, -20px); opacity: 0; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -535,7 +546,6 @@
 
     .modal-backdrop.active {
       display: flex;
-      animation: fadeIn 0.2s ease;
     }
 
     .modal-card {
@@ -546,7 +556,6 @@
       max-width: 440px;
       padding: 24px;
       box-shadow: var(--shadow);
-      position: relative;
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -649,6 +658,7 @@
       .sidebar { display: none; }
       .main-column { border-right: none; width: 100%; }
       .mobile-nav { display: flex; }
+      .post-card { padding: 14px 14px; }
     }
   </style>
 </head>
@@ -686,7 +696,6 @@
         </div>
       </header>
 
-      <!-- VIEW: BERANDA -->
       <section id="view-feed">
         <div id="composerContainer" class="composer" style="display:none;">
           <div class="avatar" id="composerAvatar">W</div>
@@ -717,19 +726,16 @@
         <div id="feedList"></div>
       </section>
 
-      <!-- VIEW: CARI AKUN -->
       <section id="view-search" style="display:none; padding:20px;">
         <input type="text" id="searchUserInput" class="input-field" placeholder="Cari nama, @userid, atau oshi..." oninput="renderUserSearch()">
         <div id="searchUserResults" style="margin-top:16px;"></div>
       </section>
 
-      <!-- VIEW: PROFIL AKUN -->
       <section id="view-profile" style="display:none;">
         <div id="profileDetailContainer"></div>
         <div id="profilePostsList"></div>
       </section>
 
-      <!-- VIEW: DIRECT MESSAGE -->
       <section id="view-dm" style="display:none;">
         <div id="dmListContainer" style="padding:20px;"></div>
         <div id="dmChatRoom" class="dm-container" style="display:none;">
@@ -769,7 +775,6 @@
     <button class="action-btn" onclick="openMyProfile()">👤</button>
   </nav>
 
-  <!-- MODAL 1: PERINGATAN AWAL -->
   <div id="welcomeWarningModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:32px; margin-bottom:10px;">⚠️</div>
@@ -782,7 +787,6 @@
     </div>
   </div>
 
-  <!-- MODAL 2: AUTH -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -834,7 +838,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: EDIT PROFIL -->
   <div id="editProfileModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -859,7 +862,6 @@
     </div>
   </div>
 
-  <!-- MODAL 4: PERINGATAN PASSWORD SETELAH LOGIN -->
   <div id="loginSuccessWarningModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:32px; margin-bottom:10px;">🔐</div>
@@ -886,12 +888,37 @@
           const text = await res.text();
           const trimmed = (text || "").trim();
           if (!trimmed.startsWith("{")) {
-            throw new Error("Respons server tidak valid (bukan JSON). Pastikan deployment Apps Script sudah diperbarui.");
+            throw new Error("Respons server tidak valid.");
           }
           return JSON.parse(trimmed);
         }
       };
     })();
+
+    const _0xCDN = {
+      cloudName: "",
+      uploadPreset: "",
+      enabled: function() {
+        return Boolean(this.cloudName && this.uploadPreset);
+      },
+      uploadFile: async function(file) {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", this.uploadPreset);
+        const resourceType = file.type.startsWith("video/") ? "video" : "image";
+        const endpoint = `https://api.cloudinary.com/v1_1/${this.cloudName}/${resourceType}/upload`;
+        const resp = await fetch(endpoint, { method: "POST", body: formData });
+        const data = await resp.json();
+        if (!data.secure_url) throw new Error(data.error?.message || "Gagal upload ke CDN");
+
+        if (resourceType === "image") {
+          const fastImg = data.secure_url.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_900/");
+          return { mediaType: "image", mediaUrl: fastImg };
+        }
+        const fastVid = data.secure_url.replace("/video/upload/", "/video/upload/f_auto,q_auto/");
+        return { mediaType: "video", mediaUrl: fastVid };
+      }
+    };
 
     let currentUser = JSON.parse(localStorage.getItem("wotspace_user") || "null");
     let appData = { users: [], posts: [], comments: [], follows: [] };
@@ -1086,7 +1113,6 @@
       showToast("Berhasil keluar akun.");
     }
 
-    // --- EDIT PROFIL ---
     function openEditProfileModal() {
       if (!currentUser) return openAuthModal("login");
       document.getElementById("editName").value = currentUser.name || "";
@@ -1135,7 +1161,6 @@
       }
     }
 
-    // --- FEED & POSTING MEDIA ---
     async function loadFeed(silent = false) {
       const indicator = document.getElementById("syncIndicator");
       indicator.textContent = "Memuat...";
@@ -1185,35 +1210,42 @@
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const base64Full = e.target.result;
-        const base64Data = base64Full.split(",")[1] || "";
-        selectedMedia = {
-          base64: base64Data,
-          mime: file.type,
-          name: file.name,
-          previewUrl: base64Full
-        };
-
-        document.getElementById("mediaFileLabel").textContent = file.name;
-        const previewBox = document.getElementById("mediaPreviewBox");
-        previewBox.style.display = "block";
-        if (isImage) {
-          previewBox.innerHTML = `<img src="${base64Full}"><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
-        } else {
-          previewBox.innerHTML = `<video src="${base64Full}" controls></video><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
-        }
+      const previewUrl = URL.createObjectURL(file);
+      selectedMedia = {
+        file: file,
+        mime: file.type,
+        name: file.name,
+        previewUrl: previewUrl
       };
-      reader.readAsDataURL(file);
+
+      document.getElementById("mediaFileLabel").textContent = file.name;
+      const previewBox = document.getElementById("mediaPreviewBox");
+      previewBox.style.display = "block";
+      if (isImage) {
+        previewBox.innerHTML = `<img src="${previewUrl}"><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
+      } else {
+        previewBox.innerHTML = `<video src="${previewUrl}" controls playsinline></video><button class="remove-media" type="button" onclick="clearMedia()">✕</button>`;
+      }
     }
 
     function clearMedia() {
+      if (selectedMedia && selectedMedia.previewUrl && selectedMedia.previewUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(selectedMedia.previewUrl);
+      }
       selectedMedia = null;
       document.getElementById("mediaInput").value = "";
       document.getElementById("mediaFileLabel").textContent = "";
       document.getElementById("mediaPreviewBox").style.display = "none";
       document.getElementById("mediaPreviewBox").innerHTML = "";
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve((reader.result || "").split(",")[1] || "");
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     async function submitPost() {
@@ -1229,15 +1261,35 @@
       btn.textContent = selectedMedia ? "Mengunggah media..." : "Memposting...";
 
       try {
+        let finalMediaUrl = "";
+        let finalMediaType = "text";
+        let mediaBase64 = "";
+        let mediaMime = "";
+        let fileName = "";
+
+        if (selectedMedia && selectedMedia.file) {
+          if (_0xCDN.enabled()) {
+            const uploaded = await _0xCDN.uploadFile(selectedMedia.file);
+            finalMediaUrl = uploaded.mediaUrl;
+            finalMediaType = uploaded.mediaType;
+          } else {
+            mediaBase64 = await fileToBase64(selectedMedia.file);
+            mediaMime = selectedMedia.mime;
+            fileName = selectedMedia.name;
+          }
+        }
+
         const payload = {
           action: "createPost",
           userId: currentUser.userId,
           name: currentUser.name,
           oshi: currentUser.oshi,
           content: content,
-          mediaBase64: selectedMedia ? selectedMedia.base64 : "",
-          mediaMime: selectedMedia ? selectedMedia.mime : "",
-          fileName: selectedMedia ? selectedMedia.name : ""
+          mediaUrl: finalMediaUrl,
+          mediaType: finalMediaType,
+          mediaBase64: mediaBase64,
+          mediaMime: mediaMime,
+          fileName: fileName
         };
 
         const res = await _0xAPI.call(payload);
@@ -1254,6 +1306,15 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Posting";
+      }
+    }
+
+    function activateVideoPlayer(el, url) {
+      if (!url) return;
+      if (url.includes("/preview") || url.includes("drive.google.com")) {
+        el.outerHTML = `<div class="video-frame-box"><iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+      } else {
+        el.outerHTML = `<video src="${url}" controls autoplay playsinline preload="metadata"></video>`;
       }
     }
 
@@ -1368,9 +1429,18 @@
 
         let mediaHtml = "";
         if (post.mediaType === "image" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" alt="Media" onerror="this.style.display='none'"></div>`;
+          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" decoding="async" alt="Media" onerror="this.style.display='none'"></div>`;
         } else if (post.mediaType === "video" && post.mediaUrl) {
-          mediaHtml = `<div class="post-media"><iframe src="${post.mediaUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+          const safeUrl = escapeHtml(post.mediaUrl);
+          mediaHtml = `
+            <div class="post-media">
+              <div class="video-placeholder" onclick="activateVideoPlayer(this, '${safeUrl}')">
+                <div style="font-size:28px; margin-bottom:6px;">▶️</div>
+                <div style="font-size:13.5px; font-weight:700;">Ketuk untuk memutar video</div>
+                <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">Hemat kuota & memori saat scroll</div>
+              </div>
+            </div>
+          `;
         }
 
         const rootComments = postComments.filter(c => !c.parentCommentId);
