@@ -186,6 +186,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
 
     .btn:active {
@@ -290,17 +291,9 @@
       background: #000;
     }
 
-    .media-preview img {
+    .media-preview img, .media-preview video {
       width: 100%;
       max-height: 320px;
-      object-fit: contain;
-      display: block;
-      background: #000;
-    }
-
-    .media-preview video {
-      width: 100%;
-      max-height: 340px;
       object-fit: contain;
       display: block;
       background: #000;
@@ -380,7 +373,6 @@
       word-break: break-word;
     }
 
-    /* Frame Media Rapi & Anti-Cut */
     .post-media {
       margin-top: 10px;
       border-radius: 16px;
@@ -406,13 +398,21 @@
       background: #000;
     }
 
+    /* Frame video anti-cut: scrollable horizontal jika kontrol Drive melebihi lebar layar */
+    .video-frame-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #000;
+    }
+
     .video-frame-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      max-height: 440px;
+      min-width: 340px;
+      aspect-ratio: 16 / 10;
+      max-height: 360px;
       background: #000;
-      overflow: hidden;
     }
 
     .video-frame-box iframe {
@@ -424,10 +424,21 @@
       display: block;
     }
 
+    .video-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
     .video-placeholder {
       width: 100%;
       aspect-ratio: 16 / 10;
-      max-height: 300px;
+      max-height: 280px;
       padding: 24px 16px;
       text-align: center;
       background: var(--bg-elevated);
@@ -658,7 +669,7 @@
       .sidebar { display: none; }
       .main-column { border-right: none; width: 100%; }
       .mobile-nav { display: flex; }
-      .post-card { padding: 14px 14px; }
+      .post-card { padding: 14px 12px; }
     }
   </style>
 </head>
@@ -1311,10 +1322,22 @@
 
     function activateVideoPlayer(el, url) {
       if (!url) return;
+      const parent = el.parentElement;
       if (url.includes("/preview") || url.includes("drive.google.com")) {
-        el.outerHTML = `<div class="video-frame-box"><iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+        const viewUrl = url.replace("/preview", "/view");
+        parent.innerHTML = `
+          <div class="video-frame-wrapper">
+            <div class="video-frame-box">
+              <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="video-toolbar">
+            <span>Geser kiri/kanan bila kontrol terpotong</span>
+            <a href="${viewUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700; text-decoration:none;">Buka Penuh ↗</a>
+          </div>
+        `;
       } else {
-        el.outerHTML = `<video src="${url}" controls autoplay playsinline preload="metadata"></video>`;
+        parent.innerHTML = `<video src="${url}" controls autoplay playsinline preload="metadata"></video>`;
       }
     }
 
