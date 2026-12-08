@@ -293,7 +293,8 @@
 
     .media-preview img, .media-preview video {
       width: 100%;
-      max-height: 320px;
+      height: auto;
+      max-height: 340px;
       object-fit: contain;
       display: block;
       background: #000;
@@ -384,6 +385,7 @@
 
     .post-media img {
       width: 100%;
+      height: auto;
       max-height: 440px;
       object-fit: contain;
       display: block;
@@ -392,27 +394,19 @@
 
     .post-media video {
       width: 100%;
+      height: auto;
       max-height: 440px;
       object-fit: contain;
       display: block;
       background: #000;
     }
 
-    /* Frame video anti-cut: scrollable horizontal jika kontrol Drive melebihi lebar layar */
-    .video-frame-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      background: #000;
-    }
-
     .video-frame-box {
       position: relative;
       width: 100%;
-      min-width: 340px;
-      aspect-ratio: 16 / 10;
-      max-height: 360px;
+      aspect-ratio: 16 / 9;
       background: #000;
+      overflow: hidden;
     }
 
     .video-frame-box iframe {
@@ -422,17 +416,6 @@
       height: 100%;
       border: none;
       display: block;
-    }
-
-    .video-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      font-size: 12px;
-      color: var(--text-secondary);
     }
 
     .video-placeholder {
@@ -1324,16 +1307,9 @@
       if (!url) return;
       const parent = el.parentElement;
       if (url.includes("/preview") || url.includes("drive.google.com")) {
-        const viewUrl = url.replace("/preview", "/view");
         parent.innerHTML = `
-          <div class="video-frame-wrapper">
-            <div class="video-frame-box">
-              <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="video-toolbar">
-            <span>Geser kiri/kanan bila kontrol terpotong</span>
-            <a href="${viewUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700; text-decoration:none;">Buka Penuh ↗</a>
+          <div class="video-frame-box">
+            <iframe src="${url}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
           </div>
         `;
       } else {
