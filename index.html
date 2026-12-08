@@ -875,17 +875,20 @@
 
   <script>
     const _0xAPI = (() => {
-      const _u = "https://script.google.com/macros/s/AKfycbzBnMbQdtV7V4hxxiNACKL4UpgUQqUpAgeW2rjQfoY6I__ZN6sh-LOUrKrziKE3M2WDLg/exec";
+      const _u = "https://script.google.com/macros/s/AKfycby2Fmw3nM0EPQ1LtcmhyJQqUeBxg4eqj5evdNGPBNIUZ3h54iHnGQMZAkd3zjeUK3dwTA/exec";
       return {
         call: async (payload) => {
-          const body = new URLSearchParams();
-          body.append("payload", JSON.stringify(payload));
           const res = await fetch(_u, {
             method: "POST",
-            body: body
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
           });
           const text = await res.text();
-          return JSON.parse(text);
+          const trimmed = (text || "").trim();
+          if (!trimmed.startsWith("{")) {
+            throw new Error("Respons server tidak valid (bukan JSON). Pastikan deployment Apps Script sudah diperbarui.");
+          }
+          return JSON.parse(trimmed);
         }
       };
     })();
@@ -960,7 +963,7 @@
       if (currentUser) {
         composer.style.display = "flex";
         guestBanner.style.display = "none";
-        document.getElementById("composerAvatar").textContent = currentUser.name[0];
+        document.getElementById("composerAvatar").textContent = (currentUser.name || "W")[0];
 
         sidebarBox.innerHTML = `
           <div style="padding:12px; background:var(--bg-secondary); border-radius:14px; border:1px solid var(--border-color);">
@@ -1037,7 +1040,7 @@
           alert(res.message);
         }
       } catch (err) {
-        showToast("Gagal terhubung ke server.");
+        alert(err.message || "Gagal terhubung ke server.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Buat Akun";
@@ -1068,7 +1071,7 @@
           alert(res.message);
         }
       } catch (err) {
-        showToast("Terjadi kesalahan koneksi.");
+        alert(err.message || "Terjadi kesalahan koneksi.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Masuk Sekarang";
@@ -1125,7 +1128,7 @@
           alert(res.message || "Gagal memperbarui profil.");
         }
       } catch (err) {
-        showToast("Kesalahan jaringan saat menyimpan profil.");
+        alert(err.message || "Kesalahan jaringan saat menyimpan profil.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan Perubahan";
@@ -1149,9 +1152,12 @@
           }
           renderFeed();
           indicator.textContent = "Terbaru";
+        } else {
+          indicator.textContent = "Gagal";
         }
       } catch (e) {
-        indicator.textContent = "Offline";
+        indicator.textContent = "Cek Script";
+        if (!silent) showToast(e.message || "Gagal memuat linimasa.");
       }
     }
 
@@ -1244,7 +1250,7 @@
           alert(res.message || "Gagal memposting media.");
         }
       } catch (e) {
-        showToast("Gagal mengunggah postingan. Coba file yang lebih kecil.");
+        alert(e.message || "Gagal mengunggah postingan.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Posting";
@@ -1268,7 +1274,7 @@
           alert(res.message);
         }
       } catch (e) {
-        showToast("Gagal menghapus postingan.");
+        alert(e.message || "Gagal menghapus postingan.");
       }
     }
 
@@ -1345,7 +1351,7 @@
         ? document.getElementById("profilePostsList")
         : document.getElementById("feedList");
 
-      let postsToRender = appData.posts;
+      let postsToRender = appData.posts || [];
       if (filterUserId) {
         postsToRender = postsToRender.filter(p => p.userId === filterUserId);
       }
@@ -1358,7 +1364,7 @@
       container.innerHTML = postsToRender.map(post => {
         const isLiked = currentUser && post.likes.includes(currentUser.userId);
         const isOwner = currentUser && currentUser.userId === post.userId;
-        const postComments = appData.comments.filter(c => c.postId === post.postId);
+        const postComments = (appData.comments || []).filter(c => c.postId === post.postId);
 
         let mediaHtml = "";
         if (post.mediaType === "image" && post.mediaUrl) {
@@ -1391,7 +1397,7 @@
 
         return `
           <article class="post-card">
-            <div class="avatar" onclick="openUserProfile('${escapeHtml(post.userId)}')">${escapeHtml(post.name[0])}</div>
+            <div class="avatar" onclick="openUserProfile('${escapeHtml(post.userId)}')">${escapeHtml((post.name || "U")[0])}</div>
             <div class="post-main">
               <div class="post-header">
                 <div class="post-author-info" onclick="openUserProfile('${escapeHtml(post.userId)}')">
@@ -1431,7 +1437,7 @@
       const q = document.getElementById("searchUserInput").value.toLowerCase().trim();
       const box = document.getElementById("searchUserResults");
 
-      const filtered = appData.users.filter(u =>
+      const filtered = (appData.users || []).filter(u =>
         u.name.toLowerCase().includes(q) ||
         u.userId.toLowerCase().includes(q) ||
         (u.oshi && u.oshi.toLowerCase().includes(q))
@@ -1445,7 +1451,7 @@
       box.innerHTML = filtered.map(u => `
         <div onclick="openUserProfile('${escapeHtml(u.userId)}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px; border-bottom:1px solid var(--border-color); cursor:pointer;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div class="avatar">${escapeHtml(u.name[0])}</div>
+            <div class="avatar">${escapeHtml((u.name || "U")[0])}</div>
             <div>
               <div style="font-weight:700;">${escapeHtml(u.name)} <span class="oshi-badge">${escapeHtml(u.oshi || "JKT48")}</span></div>
               <div style="font-size:13px; color:var(--text-secondary);">@${escapeHtml(u.userId)}</div>
@@ -1462,7 +1468,7 @@
     }
 
     function isFollowing(followerId, followingId) {
-      return appData.follows.some(f => f.followerId === followerId && f.followingId === followingId);
+      return (appData.follows || []).some(f => f.followerId === followerId && f.followingId === followingId);
     }
 
     function isMutualFollow(userA, userB) {
@@ -1471,14 +1477,14 @@
 
     function openUserProfile(targetUserId) {
       switchView("profile");
-      const user = appData.users.find(u => u.userId === targetUserId) ||
+      const user = (appData.users || []).find(u => u.userId === targetUserId) ||
                    (currentUser && currentUser.userId === targetUserId ? currentUser : null);
 
       if (!user) return;
       document.getElementById("headerTitle").textContent = user.name;
 
-      const followersCount = appData.follows.filter(f => f.followingId === user.userId).length;
-      const followingCount = appData.follows.filter(f => f.followerId === user.userId).length;
+      const followersCount = (appData.follows || []).filter(f => f.followingId === user.userId).length;
+      const followingCount = (appData.follows || []).filter(f => f.followerId === user.userId).length;
 
       let actionButtons = "";
       if (currentUser && currentUser.userId === user.userId) {
@@ -1507,7 +1513,7 @@
       document.getElementById("profileDetailContainer").innerHTML = `
         <div class="profile-banner">
           <div style="display:flex; align-items:center; gap:16px;">
-            <div class="avatar" style="width:64px; height:64px; font-size:24px;">${escapeHtml(user.name[0])}</div>
+            <div class="avatar" style="width:64px; height:64px; font-size:24px;">${escapeHtml((user.name || "U")[0])}</div>
             <div>
               <h2 style="font-size:20px; font-weight:800;">${escapeHtml(user.name)}</h2>
               <div style="color:var(--text-secondary); font-size:14px;">@${escapeHtml(user.userId)}</div>
@@ -1552,7 +1558,7 @@
         return;
       }
 
-      const mutualUsers = appData.users.filter(u =>
+      const mutualUsers = (appData.users || []).filter(u =>
         u.userId !== currentUser.userId && isMutualFollow(currentUser.userId, u.userId)
       );
 
@@ -1572,7 +1578,7 @@
         ${mutualUsers.map(u => `
           <div onclick="openDmWith('${escapeHtml(u.userId)}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px; background:var(--bg-secondary); border-radius:14px; margin-bottom:10px; cursor:pointer;">
             <div style="display:flex; align-items:center; gap:12px;">
-              <div class="avatar">${escapeHtml(u.name[0])}</div>
+              <div class="avatar">${escapeHtml((u.name || "U")[0])}</div>
               <div>
                 <div style="font-weight:700;">${escapeHtml(u.name)}</div>
                 <div style="font-size:12.5px; color:var(--text-secondary);">@${escapeHtml(u.userId)}</div>
